@@ -14,16 +14,21 @@ const DESIGN_NAME_PATH = process.platform === "win32"
   ? path.join(ROOT, "design-name.txt")
   : "/tmp/design-name.txt";
 
-const EXPECTED_FILES = [
+const BATCH_1_FILES = [
   "app/page.tsx",
   "app/globals.css",
   "components/sections/Header.tsx",
+  "components/sections/BackgroundEffects.tsx",
+];
+
+const BATCH_2_FILES = [
   "components/sections/HeroSection.tsx",
   "components/sections/AboutSection.tsx",
   "components/sections/SkillsSection.tsx",
-  "components/sections/BackgroundEffects.tsx",
   "components/sections/FooterFixed.tsx",
 ];
+
+const ALL_FILES = [...BATCH_1_FILES, ...BATCH_2_FILES];
 
 interface DesignLogEntry {
   date: string;
@@ -74,30 +79,38 @@ function selectArchetype(log: DesignLog): DesignArchetype {
   const available = archetypes.filter((a) => !recentIds.has(a.id));
   const pool = available.length > 0 ? available : archetypes;
 
-  const index = Math.floor(Math.random() * pool.length);
-  return pool[index];
+  return pool[Math.floor(Math.random() * pool.length)];
 }
 
 function getRecentDesigns(log: DesignLog, count: number = 5): DesignLogEntry[] {
-  return log.designs
-    .filter((d) => d.buildSuccess)
-    .slice(-count);
+  return log.designs.filter((d) => d.buildSuccess).slice(-count);
 }
 
-interface GenerationResult {
-  designName: string;
-  designDescription: string;
-  files: Record<string, string>;
-  inputTokens: number;
-  outputTokens: number;
+function parseJsonResponse(text: string): any {
+  let jsonText = text.trim();
+
+  // Strip markdown code fences if present
+  if (jsonText.startsWith("```")) {
+    jsonText = jsonText.replace(/^```(?:json)?\s*\n?/, "").replace(/\n?```\s*$/, "");
+  }
+
+  try {
+    return JSON.parse(jsonText);
+  } catch (e) {
+    const jsonMatch = jsonText.match(/\{[\s\S]*\}/);
+    if (jsonMatch) {
+      return JSON.parse(jsonMatch[0]);
+    }
+    throw new Error(`Failed to parse JSON: ${(e as Error).message}\nStart: ${jsonText.substring(0, 300)}`);
+  }
 }
 
-async function callClaude(
+async function callClaudeBatch(
   client: Anthropic,
   systemPrompt: string,
-  userPrompt: string
-): Promise<GenerationResult> {
-  console.log("Calling Claude API...");
+  userPrompt: string,
+): Promise<{ files: Record<string, string>; designName: string; designDescription: string; inputTokens: number; outputTokens: number }> {
+  console.log("  Calling Claude API...");
 
   const response = await client.messages.create({
     model: "claude-sonnet-4-20250514",
@@ -111,76 +124,89 @@ async function callClaude(
     throw new Error("No text response from Claude");
   }
 
-  let jsonText = textBlock.text.trim();
-
-  // Strip markdown code fences if present
-  if (jsonText.startsWith("```")) {
-    jsonText = jsonText.replace(/^```(?:json)?\s*\n?/, "").replace(/\n?```\s*$/, "");
-  }
-
-  let parsed: any;
-  try {
-    parsed = JSON.parse(jsonText);
-  } catch (e) {
-    // Try to extract JSON from the response
-    const jsonMatch = jsonText.match(/\{[\s\S]*\}/);
-    if (jsonMatch) {
-      parsed = JSON.parse(jsonMatch[0]);
-    } else {
-      throw new Error(`Failed to parse JSON response: ${(e as Error).message}\nResponse start: ${jsonText.substring(0, 200)}`);
-    }
-  }
-
-  if (!parsed.files || !parsed.designName) {
-    throw new Error("Response missing required fields (files, designName)");
-  }
-
-  // Validate all expected files are present
-  for (const file of EXPECTED_FILES) {
-    if (!parsed.files[file]) {
-      throw new Error(`Missing required file in response: ${file}`);
-    }
-  }
+  const parsed = parseJsonResponse(textBlock.text);
 
   return {
-    designName: parsed.designName,
+    files: parsed.files || {},
+    designName: parsed.designName || "",
     designDescription: parsed.designDescription || "",
-    files: parsed.files,
     inputTokens: response.usage?.input_tokens || 0,
     outputTokens: response.usage?.output_tokens || 0,
   };
 }
 
-async function callClaudeWithRetry(
-  client: Anthropic,
-  systemPrompt: string,
-  userPrompt: string,
-  buildError: string
-): Promise<GenerationResult> {
-  console.log("Retrying with build error feedback...");
+function buildBatch1Prompt(archetype: DesignArchetype, recentDesigns: DesignLogEntry[]): string {
+  const basePrompt = buildUserPrompt(archetype, recentDesigns);
+  return `${basePrompt}
 
-  const retryPrompt = `${userPrompt}
+## IMPORTANT: THIS IS BATCH 1 OF 2
 
----
+Generate ONLY these 4 files in this batch:
+1. app/page.tsx — The main page that imports and renders ALL sections
+2. app/globals.css — All custom CSS, animations, keyframes, variables
+3. components/sections/Header.tsx — Navigation header
+4. components/sections/BackgroundEffects.tsx — Background visual effects
 
-## CRITICAL: PREVIOUS GENERATION FAILED TO BUILD
+The other 4 section components (HeroSection, AboutSection, SkillsSection, FooterFixed) will be generated in a separate batch — just make sure page.tsx imports them correctly.
 
-The previous code you generated failed the Next.js build with the following errors:
+Return JSON:
+{
+  "designName": "short creative name",
+  "designDescription": "one sentence aesthetic description",
+  "files": {
+    "app/page.tsx": "complete file content",
+    "app/globals.css": "complete file content",
+    "components/sections/Header.tsx": "complete file content",
+    "components/sections/BackgroundEffects.tsx": "complete file content"
+  }
+}`;
+}
 
+function buildBatch2Prompt(
+  archetype: DesignArchetype,
+  designName: string,
+  designDescription: string,
+  pageTsx: string,
+  globalsCss: string,
+): string {
+  return `## BATCH 2 OF 2 — Continue the "${designName}" design
+
+Design description: ${designDescription}
+Archetype: ${archetype.name} — ${archetype.description}
+Color palette: ${archetype.colorPalette}
+Animation style: ${archetype.animationStyle}
+
+In Batch 1, these files were already generated:
+
+### app/page.tsx (already generated — your components must match these imports):
+\`\`\`tsx
+${pageTsx}
 \`\`\`
-${buildError.substring(0, 3000)}
+
+### app/globals.css (already generated — you can use these CSS classes):
+\`\`\`css
+${globalsCss}
 \`\`\`
 
-Please fix ALL build errors while keeping the same design aesthetic. Common issues:
-- Wrong import paths (only use the whitelisted imports)
-- Missing "use client" directive
-- TypeScript type errors
-- Invalid JSX syntax
-- Using modules not in the whitelist
+## NOW generate these 4 remaining section components:
 
-Generate all 8 files again with the fixes applied.`;
+1. **components/sections/HeroSection.tsx** — Hero/landing section with profile image, name, title, description. MUST use \`<Image src="/JorgeGala.png" alt="Jorge Gala" width={...} height={...} />\` and import personalInfo from "@/data/personal".
+2. **components/sections/AboutSection.tsx** — About section with long description, location, languages. Import personalInfo from "@/data/personal".
+3. **components/sections/SkillsSection.tsx** — Skills display. Import skills from "@/data/skills". Skills object has keys: frontend, backend, tools, soft. Each Skill has: name, icon (render as <skill.icon />), color, bgColor.
+4. **components/sections/FooterFixed.tsx** — Footer with links to GitHub (personalInfo.githubUrl), LinkedIn (personalInfo.linkedin), email (personalInfo.email), download link for "/carta-recomendacion.pdf", and copyright "© 2025 {personalInfo.name}".
 
-  return callClaude(client, systemPrompt, retryPrompt);
+Each file MUST start with "use client" and use named exports matching what page.tsx imports.
+All must match the "${designName}" aesthetic perfectly.
+
+Return JSON:
+{
+  "files": {
+    "components/sections/HeroSection.tsx": "complete file content",
+    "components/sections/AboutSection.tsx": "complete file content",
+    "components/sections/SkillsSection.tsx": "complete file content",
+    "components/sections/FooterFixed.tsx": "complete file content"
+  }
+}`;
 }
 
 function writeFiles(files: Record<string, string>): void {
@@ -191,7 +217,7 @@ function writeFiles(files: Record<string, string>): void {
       fs.mkdirSync(dir, { recursive: true });
     }
     fs.writeFileSync(fullPath, content);
-    console.log(`  Written: ${relativePath}`);
+    console.log(`    Written: ${relativePath}`);
   }
 }
 
@@ -214,8 +240,63 @@ function runBuild(): { success: boolean; output: string } {
   }
 }
 
+async function generateFull(
+  client: Anthropic,
+  archetype: DesignArchetype,
+  recentDesigns: DesignLogEntry[],
+  extraContext?: string,
+): Promise<{ files: Record<string, string>; designName: string; designDescription: string; totalInput: number; totalOutput: number }> {
+  const systemPrompt = buildSystemPrompt();
+
+  // Batch 1: page.tsx, globals.css, Header, BackgroundEffects
+  let batch1Prompt = buildBatch1Prompt(archetype, recentDesigns);
+  if (extraContext) {
+    batch1Prompt += `\n\n## BUILD ERROR FROM PREVIOUS ATTEMPT — FIX THESE:\n\`\`\`\n${extraContext.substring(0, 2000)}\n\`\`\``;
+  }
+
+  console.log("\n[Batch 1/2] Generating page.tsx, globals.css, Header, BackgroundEffects...");
+  const batch1 = await callClaudeBatch(client, systemPrompt, batch1Prompt);
+
+  for (const f of BATCH_1_FILES) {
+    if (!batch1.files[f]) {
+      throw new Error(`Batch 1 missing file: ${f}`);
+    }
+  }
+
+  console.log(`  Design: "${batch1.designName}"`);
+  console.log(`  Tokens: ${batch1.inputTokens} in / ${batch1.outputTokens} out`);
+
+  // Batch 2: HeroSection, AboutSection, SkillsSection, FooterFixed
+  const batch2Prompt = buildBatch2Prompt(
+    archetype,
+    batch1.designName,
+    batch1.designDescription,
+    batch1.files["app/page.tsx"],
+    batch1.files["app/globals.css"],
+  );
+
+  console.log("\n[Batch 2/2] Generating HeroSection, AboutSection, SkillsSection, FooterFixed...");
+  const batch2 = await callClaudeBatch(client, systemPrompt, batch2Prompt);
+
+  for (const f of BATCH_2_FILES) {
+    if (!batch2.files[f]) {
+      throw new Error(`Batch 2 missing file: ${f}`);
+    }
+  }
+
+  console.log(`  Tokens: ${batch2.inputTokens} in / ${batch2.outputTokens} out`);
+
+  return {
+    files: { ...batch1.files, ...batch2.files },
+    designName: batch1.designName,
+    designDescription: batch1.designDescription,
+    totalInput: batch1.inputTokens + batch2.inputTokens,
+    totalOutput: batch1.outputTokens + batch2.outputTokens,
+  };
+}
+
 async function main() {
-  console.log("=== Portfolio Auto-Regeneration ===\n");
+  console.log("=== Portfolio Auto-Regeneration ===");
 
   const apiKey = process.env.ANTHROPIC_API_KEY;
   if (!apiKey) {
@@ -231,58 +312,45 @@ async function main() {
   console.log(`Selected archetype: ${archetype.name} (${archetype.id})`);
   console.log(`Recent designs to avoid: ${recentDesigns.length}`);
 
-  const systemPrompt = buildSystemPrompt();
-  const userPrompt = buildUserPrompt(archetype, recentDesigns);
-
-  let result: GenerationResult;
+  let result: Awaited<ReturnType<typeof generateFull>>;
   let retryNeeded = false;
 
   // First attempt
   try {
-    result = await callClaude(client, systemPrompt, userPrompt);
+    result = await generateFull(client, archetype, recentDesigns);
   } catch (e) {
-    console.error(`API call failed: ${(e as Error).message}`);
+    console.error(`Generation failed: ${(e as Error).message}`);
     process.exit(1);
   }
 
-  console.log(`\nDesign: "${result.designName}"`);
-  console.log(`Description: ${result.designDescription}`);
-  console.log(`Tokens: ${result.inputTokens} in / ${result.outputTokens} out\n`);
+  console.log(`\nTotal tokens: ${result.totalInput} in / ${result.totalOutput} out`);
 
-  // Write files and try building
-  console.log("Writing generated files...");
+  // Write files and validate
+  console.log("\nWriting generated files...");
   writeFiles(result.files);
 
   let buildResult = runBuild();
 
-  // Retry if build failed
+  // Retry once if build failed
   if (!buildResult.success) {
     retryNeeded = true;
-    console.log("\nFirst build failed, retrying with error feedback...\n");
+    console.log("\n=== First build failed, retrying with error feedback... ===\n");
 
     try {
-      const retryResult = await callClaudeWithRetry(
-        client,
-        systemPrompt,
-        userPrompt,
-        buildResult.output
-      );
+      const retryResult = await generateFull(client, archetype, recentDesigns, buildResult.output);
 
-      console.log(`\nRetry Design: "${retryResult.designName}"`);
-      console.log(`Retry Tokens: ${retryResult.inputTokens} in / ${retryResult.outputTokens} out\n`);
+      console.log("\nWriting retry files...");
+      writeFiles(retryResult.files);
 
-      // Merge token counts
       result = {
         ...retryResult,
-        inputTokens: result.inputTokens + retryResult.inputTokens,
-        outputTokens: result.outputTokens + retryResult.outputTokens,
+        totalInput: result.totalInput + retryResult.totalInput,
+        totalOutput: result.totalOutput + retryResult.totalOutput,
       };
 
-      console.log("Writing retry files...");
-      writeFiles(result.files);
       buildResult = runBuild();
     } catch (e) {
-      console.error(`Retry API call failed: ${(e as Error).message}`);
+      console.error(`Retry failed: ${(e as Error).message}`);
     }
   }
 
@@ -296,7 +364,7 @@ async function main() {
     buildSuccess: buildResult.success,
     retryNeeded,
     modelUsed: "claude-sonnet-4-20250514",
-    tokensUsed: { input: result.inputTokens, output: result.outputTokens },
+    tokensUsed: { input: result.totalInput, output: result.totalOutput },
   };
 
   log.designs.push(entry);

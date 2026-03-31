@@ -92,22 +92,9 @@ DO NOT import from any other module. No next/font, no next/link, no recharts, no
 
 ## OUTPUT FORMAT
 
-Return ONLY a valid JSON object (no markdown code fences, no explanation before or after) with this exact structure:
-
-{
-  "designName": "Short creative name for this design",
-  "designDescription": "One sentence describing the visual aesthetic and feel",
-  "files": {
-    "app/page.tsx": "complete file content as string",
-    "app/globals.css": "complete file content as string",
-    "components/sections/Header.tsx": "complete file content as string",
-    "components/sections/HeroSection.tsx": "complete file content as string",
-    "components/sections/AboutSection.tsx": "complete file content as string",
-    "components/sections/SkillsSection.tsx": "complete file content as string",
-    "components/sections/BackgroundEffects.tsx": "complete file content as string",
-    "components/sections/FooterFixed.tsx": "complete file content as string"
-  }
-}`;
+Return ONLY a valid JSON object (no markdown code fences, no explanation before or after).
+The exact structure will be specified in each batch prompt.
+Keep code concise but complete — avoid unnecessary comments or overly verbose JSX.`;
 }
 
 export function buildUserPrompt(archetype: DesignArchetype, recentDesigns: DesignLogEntry[]): string {
@@ -172,7 +159,5 @@ ${recentDesignsText}
 - Make it memorable — someone should visit and think "wow, I've never seen a portfolio like this"
 - Every pixel should serve the ${archetype.name} aesthetic
 - The code must compile and run without errors
-- Generate ALL 8 files, complete and ready to use
-
-Generate the JSON now.`;
+- Keep code concise: avoid unnecessary comments, use Tailwind classes instead of verbose CSS when possible`;
 }
