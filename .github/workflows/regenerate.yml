@@ -1,0 +1,50 @@
+name: "Daily Portfolio Redesign"
+
+on:
+  schedule:
+    # 22:00 UTC = 00:00 Madrid (UTC+2 summer) / 23:00 Madrid (UTC+1 winter)
+    - cron: "0 22 * * *"
+  workflow_dispatch: # Allow manual trigger for testing
+
+permissions:
+  contents: write
+
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "pnpm"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Generate new portfolio design
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: npx tsx scripts/generate.ts
+
+      - name: Commit and push new design
+        run: |
+          git config user.name "Portfolio AI Generator"
+          git config user.email "ai-generator@portfolio.bot"
+
+          DESIGN_NAME=$(cat /tmp/design-name.txt 2>/dev/null || echo "new design")
+          TODAY=$(date +%Y-%m-%d)
+
+          git add app/page.tsx app/globals.css "components/sections/" "design-history/log.json"
+          git commit -m "🎨 Daily redesign: ${TODAY} - ${DESIGN_NAME}"
+          git push
