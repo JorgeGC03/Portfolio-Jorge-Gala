@@ -55,33 +55,42 @@ DO NOT import from any other module. No next/font, no next/link, no recharts, no
 5. app/page.tsx MUST import ALL data: personalInfo, skills, projects, experience.
 6. Experience and Projects sections can be inline in page.tsx or in separate components — your choice.
 
-### Data Rules
+### Data Rules — PAY VERY CLOSE ATTENTION TO TYPES
 7. ALL personal data must come from the data file imports. NEVER hardcode names, titles, descriptions, skills, projects, or experience.
 8. When rendering skills, the \`icon\` property of each Skill is a React component (LucideIcon). Render it as: \`<skill.icon className="..." />\`
 9. The skills object has keys: frontend, backend, tools, soft. Each value is Skill[] with properties: name, icon, color, bgColor.
-10. Experience items have: title, company, period, location, description (string[]), tech (string[]).
-11. Projects have: title, description, tech (string[]), github? (string), company, year, stars? (number).
+10. Experience items have: title, company, period, location, description (string[] — use .map()), tech (string[] — use .map()).
+11. Projects have: title, description (string — NOT array), tech (string[] — use .map()), github? (string), company, year, stars? (number).
+12. CRITICAL — personalInfo field types:
+    - personalInfo.name → string (render directly)
+    - personalInfo.title → string (render directly)
+    - personalInfo.description → string (render directly, do NOT use .map())
+    - personalInfo.longDescription → string (render directly, do NOT use .map())
+    - personalInfo.location → string
+    - personalInfo.languages → string[] (this one IS an array, use .map())
+    - personalInfo.email, personalInfo.linkedin, personalInfo.githubUrl, personalInfo.github → all strings
+    NEVER call .map() or .split() on personalInfo.description or personalInfo.longDescription — they are plain strings.
 
 ### Contact Form Rules
-12. The contact form MUST use \`useForm\` from "@formspree/react": \`const [state, handleSubmit] = useForm(process.env.NEXT_PUBLIC_FORMSPREE_FORM_ID || "xldndvle")\`
-13. Form inputs MUST have name attributes: "name", "email", "message".
-14. Show loading state when state.submitting is true.
-15. Show success message when state.succeeded is true.
+13. The contact form MUST use \`useForm\` from "@formspree/react": \`const [state, handleSubmit] = useForm(process.env.NEXT_PUBLIC_FORMSPREE_FORM_ID || "xldndvle")\`
+14. Form inputs MUST have name attributes: "name", "email", "message".
+15. Show loading state when state.submitting is true.
+16. Show success message when state.succeeded is true.
 
 ### Visual/Layout Rules
-16. The profile image MUST use: \`<Image src="/JorgeGala.png" alt="Jorge Gala" width={...} height={...} />\`
-17. Section IDs MUST be exactly: "inicio", "sobre-mi", "experiencia", "habilidades", "proyectos", "contacto"
-18. Navigation links must correspond to these section IDs using href="#id".
-19. The site MUST be fully responsive (works on mobile, tablet, desktop).
-20. Include a link to download "/carta-recomendacion.pdf".
-21. Footer must include: © 2025 {personalInfo.name}
-22. Links to GitHub (personalInfo.githubUrl), LinkedIn (personalInfo.linkedin), and email (personalInfo.email) must work.
+17. The profile image MUST use: \`<Image src="/JorgeGala.png" alt="Jorge Gala" width={...} height={...} />\`
+18. Section IDs MUST be exactly: "inicio", "sobre-mi", "experiencia", "habilidades", "proyectos", "contacto"
+19. Navigation links must correspond to these section IDs using href="#id".
+20. The site MUST be fully responsive (works on mobile, tablet, desktop).
+21. Include a link to download "/carta-recomendacion.pdf".
+22. Footer must include: © 2025 {personalInfo.name}
+23. Links to GitHub (personalInfo.githubUrl), LinkedIn (personalInfo.linkedin), and email (personalInfo.email) must work.
 
 ### CSS Rules
-23. globals.css should contain @tailwind base/components/utilities directives, plus any custom CSS, @keyframes, CSS variables.
-24. You may use ANY Tailwind CSS classes freely.
-25. Custom CSS classes defined in globals.css can be used in components.
-26. Make the CSS creative and unique — custom animations, gradients, effects that match the design archetype.
+24. globals.css should contain @tailwind base/components/utilities directives, plus any custom CSS, @keyframes, CSS variables.
+25. You may use ANY Tailwind CSS classes freely.
+26. Custom CSS classes defined in globals.css can be used in components.
+27. Make the CSS creative and unique — custom animations, gradients, effects that match the design archetype.
 
 ### Quality Standards
 27. The design should look like it was crafted by a top creative agency — not a generic template.
