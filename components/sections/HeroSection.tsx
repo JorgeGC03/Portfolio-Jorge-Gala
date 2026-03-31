@@ -1,159 +1,143 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { Mail } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import Image from "next/image"
 import { personalInfo } from "@/data/personal"
+import Image from "next/image"
+import { Terminal, ChevronDown } from "lucide-react"
+import { useEffect, useState } from "react"
 
 export function HeroSection() {
+  const [displayText, setDisplayText] = useState("")
+  const fullText = personalInfo.title
+  const [currentIndex, setCurrentIndex] = useState(0)
+
+  useEffect(() => {
+    if (currentIndex < fullText.length) {
+      const timeout = setTimeout(() => {
+        setDisplayText(prev => prev + fullText[currentIndex])
+        setCurrentIndex(prev => prev + 1)
+      }, 100)
+      return () => clearTimeout(timeout)
+    }
+  }, [currentIndex, fullText])
+
   return (
-    <section id="inicio" className="min-h-screen flex items-center justify-center relative pt-4 md:pt-20">
-      <div className="text-center space-y-8">
-        {}
+    <section id="inicio" className="min-h-screen flex items-center justify-center relative overflow-hidden">
+      <div className="cyber-grid" />
+      
+      <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-10">
         <motion.div
-          initial={{ scale: 0, rotateY: 180 }}
-          animate={{ scale: 1, rotateY: 0 }}
-          transition={{ 
-            type: "spring", 
-            stiffness: 300, 
-            delay: 0.2,
-            duration: 0.8 
-          }}
-          className="relative mx-auto w-48 h-48 mb-8"
-          whileHover={{ scale: 1.05, rotateY: 5 }}
+          initial={{ opacity: 0, x: -50 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.8 }}
+          className="terminal-panel order-2 lg:order-1"
         >
-          {}
-          <div className="absolute inset-0 rounded-full bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 blur-2xl opacity-30 animate-pulse"></div>
-          
-          {}
-          <div className="absolute top-6 left-2 w-44 h-44 rounded-full bg-black/40 blur-xl opacity-50"></div>
-          
-          {}
-          <div className="absolute inset-0 rounded-full profile-image-border p-1 profile-image-glow">
-            <div className="w-full h-full rounded-full bg-black flex items-center justify-center overflow-hidden relative">
-              
-              {}
-              <div className="absolute inset-2 rounded-full bg-gradient-to-br from-cyan-400/20 via-blue-500/20 to-purple-600/20 blur-lg"></div>
-              
-              {}
-              <div className="relative w-full h-full rounded-full overflow-hidden bg-gradient-to-br from-gray-900 to-black">
-                <Image
-                  src="/JorgeGala.png"
-                  alt={personalInfo.name}
-                  width={192}
-                  height={192}
-                  className="object-cover w-full h-full transform hover:scale-110 transition-transform duration-700 ease-out filter brightness-110 contrast-105"
-                  onError={() => {
-                  }}
-                />
-                
-                {/* Overlay sutil para mejor contraste */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent"></div>
-                
-                {/* Reflexión profesional */}
-                <div className="absolute top-0 left-0 w-full h-1/2 bg-gradient-to-br from-white/20 via-white/5 to-transparent rounded-full opacity-60"></div>
-                
-                {/* Borde interno sutil */}
-                <div className="absolute inset-0 rounded-full border border-white/10"></div>
-                
-                {/* Punto de luz sutil */}
-                <div className="absolute top-4 right-4 w-4 h-4 bg-white/30 rounded-full blur-sm"></div>
-              </div>
-            </div>
+          <div className="matrix-window-header mb-6">
+            <div className="matrix-window-dot" />
+            <div className="matrix-window-dot" />
+            <div className="matrix-window-dot" />
+            <span className="text-matrix-green font-mono text-sm ml-2">jorge@matrix:~$</span>
           </div>
           
-          {/* Floating particles */}
-          <motion.div
-            className="absolute -top-2 -right-2 w-3 h-3 bg-cyan-400 rounded-full shadow-[0_0_15px_rgba(6,182,212,0.8)]"
-            animate={{
-              y: [-5, 5, -5],
-              opacity: [0.7, 1, 0.7],
-            }}
-            transition={{
-              duration: 2,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-          />
-          
-          <motion.div
-            className="absolute -bottom-2 -left-2 w-2 h-2 bg-purple-500 rounded-full shadow-[0_0_10px_rgba(147,51,234,0.8)]"
-            animate={{
-              y: [5, -5, 5],
-              opacity: [1, 0.5, 1],
-            }}
-            transition={{
-              duration: 3,
-              repeat: Infinity,
-              ease: "easeInOut",
-              delay: 1,
-            }}
-          />
-          
-          <motion.div
-            className="absolute top-1/4 -left-3 w-1 h-1 bg-blue-400 rounded-full shadow-[0_0_8px_rgba(59,130,246,0.8)]"
-            animate={{
-              x: [-3, 3, -3],
-              opacity: [0.5, 1, 0.5],
-            }}
-            transition={{
-              duration: 4,
-              repeat: Infinity,
-              ease: "easeInOut",
-              delay: 2,
-            }}
-          />
-          
-          {/* Indicador de estado profesional */}
-          <motion.div
-            className="absolute bottom-2 right-2 w-6 h-6 bg-green-500 rounded-full border-2 border-black shadow-[0_0_15px_rgba(34,197,94,0.6)]"
-            initial={{ scale: 0 }}
-            animate={{ scale: 1 }}
-            transition={{ delay: 1, type: "spring", stiffness: 300 }}
-          >
-            <div className="w-full h-full bg-green-400 rounded-full animate-pulse"></div>
-            <div className="absolute inset-1 bg-white/20 rounded-full"></div>
-          </motion.div>
+          <div className="space-y-4">
+            <div className="flex items-center gap-2 text-matrix-green font-mono">
+              <Terminal size={16} />
+              <span className="text-sm">$ whoami</span>
+            </div>
+            
+            <motion.h1 
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.5 }}
+              className="text-4xl lg:text-6xl font-mono font-bold text-white glitch-text mb-4"
+            >
+              {personalInfo.name}
+            </motion.h1>
+            
+            <div className="h-8 mb-6">
+              <span className="text-xl lg:text-2xl font-mono text-matrix-green">
+                {displayText}
+                <span className="animate-pulse">|</span>
+              </span>
+            </div>
+            
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 1.5 }}
+              className="space-y-2"
+            >
+              <div className="text-gray-300 font-mono text-sm">
+                <span className="text-matrix-green">></span> {personalInfo.shortDescription}
+              </div>
+              
+              <div className="text-gray-300 font-mono text-sm">
+                <span className="text-matrix-green">></span> Ubicación: {personalInfo.location}
+              </div>
+              
+              <div className="text-gray-300 font-mono text-sm">
+                <span className="text-matrix-green">></span> Estado: Disponible para nuevos proyectos
+              </div>
+            </motion.div>
+            
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 2 }}
+              className="pt-6"
+            >
+              <a
+                href="#sobre-mi"
+                className="inline-flex items-center gap-2 px-6 py-3 border border-matrix-green text-matrix-green font-mono hover:bg-matrix-green hover:text-black transition-all duration-300 rounded group"
+              >
+                $ explorar_perfil
+                <ChevronDown className="group-hover:animate-bounce" size={16} />
+              </a>
+            </motion.div>
+          </div>
         </motion.div>
-
-        {/* Name & Title */}
+        
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4 }}
+          initial={{ opacity: 0, x: 50 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.8, delay: 0.3 }}
+          className="flex justify-center order-1 lg:order-2"
         >
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 glow-text mb-4 leading-tight px-4">
-            {personalInfo.name}
-          </h1>
-          <p className="text-2xl md:text-3xl text-gray-300 mb-6">{personalInfo.title}</p>
-          <p className="text-lg text-gray-400 max-w-2xl mx-auto leading-relaxed">{personalInfo.description}</p>
-        </motion.div>
-
-        {/* CTA Buttons */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.6 }}
-          className="flex flex-col sm:flex-row gap-4 justify-center items-center"
-        >
-          <Button 
-            className="bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white px-8 py-3 text-lg shadow-[0_0_20px_rgba(6,182,212,0.4)]"
-            onClick={() => {
-              const element = document.getElementById('contacto');
-              if (element) {
-                element.scrollIntoView({
-                  behavior: 'smooth',
-                  block: 'start'
-                });
-              }
-            }}
-          >
-            <Mail className="mr-2 h-5 w-5" />
-            Contactar
-          </Button>
+          <div className="relative">
+            <div className="absolute inset-0 bg-gradient-to-r from-matrix-green/20 to-transparent rounded-full blur-xl animate-pulse" />
+            <div className="matrix-window relative overflow-hidden">
+              <div className="matrix-window-header">
+                <div className="matrix-window-dot" />
+                <div className="matrix-window-dot" />
+                <div className="matrix-window-dot" />
+                <span className="text-matrix-green font-mono text-sm ml-2">profile.exe</span>
+              </div>
+              <div className="p-4">
+                <Image
+                  src="/JorgeGala.png"
+                  alt="Jorge Gala"
+                  width={300}
+                  height={300}
+                  className="rounded-lg border-2 border-matrix-green/30 hover:border-matrix-green transition-all duration-300"
+                  priority
+                />
+              </div>
+            </div>
+            
+            <div className="absolute -top-4 -right-4 w-24 h-24 border border-matrix-green/30 rounded-full animate-spin" style={{ animationDuration: '20s' }} />
+            <div className="absolute -bottom-4 -left-4 w-16 h-16 border border-matrix-green/30 rounded-full animate-spin" style={{ animationDuration: '15s', animationDirection: 'reverse' }} />
+          </div>
         </motion.div>
       </div>
+      
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 3, duration: 1 }}
+        className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-matrix-green animate-bounce"
+      >
+        <ChevronDown size={24} />
+      </motion.div>
     </section>
   )
-} 
+}

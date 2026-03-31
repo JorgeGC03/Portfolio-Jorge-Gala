@@ -1,62 +1,181 @@
 "use client"
 
-import { Github, Linkedin, Mail } from "lucide-react"
+import { motion } from "framer-motion"
 import { personalInfo } from "@/data/personal"
+import { Github, Linkedin, Mail, Download, Terminal, ArrowUp } from "lucide-react"
 
 export function FooterFixed() {
-  const openLink = (url: string, type: string) => {
-    if (type === 'email') {
-      window.location.href = `mailto:${personalInfo.email}`
-    } else {
-      const newWindow = window.open(url, '_blank')
-      if (newWindow) {
-        newWindow.focus()
-      } else {
-        window.location.href = url
-      }
-    }
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
   }
-
+  
   return (
-    <footer className="py-8 px-4 border-t border-gray-700/50 bg-black relative">
-      <div className="container mx-auto max-w-6xl">
-        <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-gray-400">
-            © 2025 {personalInfo.name}.
-          </p>
-          <div className="flex gap-6">
-            {}
-            <button
-              onClick={() => openLink(personalInfo.githubUrl, 'GitHub')}
-              className="text-gray-400 hover:text-cyan-400 transition-all duration-300 hover:scale-110 p-3 rounded-lg hover:bg-cyan-400/10 hover:shadow-[0_0_15px_rgba(6,182,212,0.3)] cursor-pointer border border-transparent hover:border-cyan-400/30"
-              aria-label="Ver perfil de GitHub"
-              title="Ver perfil de GitHub"
-            >
-              <Github className="h-6 w-6" />
-            </button>
-
-            {}
-            <button
-              onClick={() => openLink(personalInfo.linkedin, 'LinkedIn')}
-              className="text-gray-400 hover:text-cyan-400 transition-all duration-300 hover:scale-110 p-3 rounded-lg hover:bg-cyan-400/10 hover:shadow-[0_0_15px_rgba(6,182,212,0.3)] cursor-pointer border border-transparent hover:border-cyan-400/30"
-              aria-label="Ver perfil de LinkedIn"
-              title="Ver perfil de LinkedIn"
-            >
-              <Linkedin className="h-6 w-6" />
-            </button>
-
-            {}
-            <button
-              onClick={() => openLink(personalInfo.email, 'email')}
-              className="text-gray-400 hover:text-cyan-400 transition-all duration-300 hover:scale-110 p-3 rounded-lg hover:bg-cyan-400/10 hover:shadow-[0_0_15px_rgba(6,182,212,0.3)] cursor-pointer border border-transparent hover:border-cyan-400/30"
-              aria-label="Enviar email"
-              title="Enviar email"
-            >
-              <Mail className="h-6 w-6" />
-            </button>
+    <footer className="relative bg-black border-t border-matrix-green/30 py-12">
+      <div className="cyber-grid opacity-10" />
+      
+      <div className="max-w-6xl mx-auto px-6 relative z-10">
+        <div className="terminal-panel">
+          <div className="matrix-window-header mb-8">
+            <div className="matrix-window-dot" />
+            <div className="matrix-window-dot" />
+            <div className="matrix-window-dot" />
+            <span className="text-matrix-green font-mono text-sm ml-2">$ footer --info</span>
           </div>
+          
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            {/* Contact Info */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="space-y-4"
+            >
+              <div className="flex items-center gap-2 text-matrix-green font-mono mb-4">
+                <Terminal size={20} />
+                <span>Conexiones</span>
+              </div>
+              
+              <div className="space-y-3">
+                <a
+                  href={personalInfo.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3 text-gray-300 hover:text-matrix-green font-mono text-sm transition-colors group"
+                >
+                  <Github size={16} className="group-hover:animate-pulse" />
+                  <span>GitHub</span>
+                  <span className="text-matrix-green/50">→</span>
+                </a>
+                
+                <a
+                  href={personalInfo.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3 text-gray-300 hover:text-matrix-green font-mono text-sm transition-colors group"
+                >
+                  <Linkedin size={16} className="group-hover:animate-pulse" />
+                  <span>LinkedIn</span>
+                  <span className="text-matrix-green/50">→</span>
+                </a>
+                
+                <a
+                  href={`mailto:${personalInfo.email}`}
+                  className="flex items-center gap-3 text-gray-300 hover:text-matrix-green font-mono text-sm transition-colors group"
+                >
+                  <Mail size={16} className="group-hover:animate-pulse" />
+                  <span>Email</span>
+                  <span className="text-matrix-green/50">→</span>
+                </a>
+                
+                <a
+                  href="/carta-recomendacion.pdf"
+                  target="_blank"
+                  className="flex items-center gap-3 text-gray-300 hover:text-matrix-green font-mono text-sm transition-colors group"
+                >
+                  <Download size={16} className="group-hover:animate-pulse" />
+                  <span>Recomendación</span>
+                  <span className="text-matrix-green/50">→</span>
+                </a>
+              </div>
+            </motion.div>
+            
+            {/* Navigation */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.2 }}
+              className="space-y-4"
+            >
+              <div className="text-matrix-green font-mono mb-4">Navegación</div>
+              
+              <nav className="space-y-3">
+                {[
+                  { href: '#inicio', label: 'Inicio' },
+                  { href: '#sobre-mi', label: 'Sobre Mí' },
+                  { href: '#experiencia', label: 'Experiencia' },
+                  { href: '#habilidades', label: 'Habilidades' },
+                  { href: '#proyectos', label: 'Proyectos' },
+                  { href: '#contacto', label: 'Contacto' }
+                ].map((link) => (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    className="block text-gray-300 hover:text-matrix-green font-mono text-sm transition-colors"
+                  >
+                    <span className="text-matrix-green/50 mr-2">$</span>
+                    {link.label}
+                  </a>
+                ))}
+              </nav>
+            </motion.div>
+            
+            {/* System Info */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.4 }}
+              className="space-y-4"
+            >
+              <div className="text-matrix-green font-mono mb-4">Sistema</div>
+              
+              <div className="matrix-window">
+                <div className="p-3 space-y-2 font-mono text-xs">
+                  <div className="text-gray-400">
+                    <span className="text-matrix-green">STATUS:</span> ONLINE
+                  </div>
+                  <div className="text-gray-400">
+                    <span className="text-matrix-green">VERSION:</span> 2025.1.0
+                  </div>
+                  <div className="text-gray-400">
+                    <span className="text-matrix-green">UPTIME:</span> {new Date().getFullYear() - 2020} años
+                  </div>
+                  <div className="text-gray-400">
+                    <span className="text-matrix-green">LOCATION:</span> {personalInfo.location}
+                  </div>
+                  <div className="flex items-center gap-2 pt-2">
+                    <div className="w-2 h-2 bg-matrix-green rounded-full animate-pulse" />
+                    <span className="text-matrix-green">DISPONIBLE</span>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+          
+          {/* Footer Bottom */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.6 }}
+            className="border-t border-matrix-green/30 pt-8 mt-8 flex flex-col sm:flex-row justify-between items-center gap-4"
+          >
+            <div className="text-gray-400 font-mono text-sm">
+              © 2025 {personalInfo.name}. Todos los derechos reservados.
+            </div>
+            
+            <div className="flex items-center gap-4">
+              <div className="text-gray-400 font-mono text-xs">
+                Construido con React & Next.js
+              </div>
+              
+              <button
+                onClick={scrollToTop}
+                className="flex items-center gap-2 px-3 py-2 border border-matrix-green/30 text-matrix-green hover:bg-matrix-green hover:text-black font-mono text-xs transition-all duration-300 rounded group"
+              >
+                <ArrowUp size={14} className="group-hover:animate-bounce" />
+                $ cd ~
+              </button>
+            </div>
+          </motion.div>
         </div>
+      </div>
+      
+      {/* Matrix rain effect overlay */}
+      <div className="absolute inset-0 pointer-events-none opacity-5">
+        <div className="cyber-grid" />
       </div>
     </footer>
   )
-} 
+}

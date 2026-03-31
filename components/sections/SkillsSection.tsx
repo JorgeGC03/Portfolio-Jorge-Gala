@@ -1,80 +1,187 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { useState } from "react"
 import { skills } from "@/data/skills"
-import type { Skill } from "@/types/portfolio.types"
+import { Terminal, Cpu, Wrench, Heart } from "lucide-react"
+import { useState } from "react"
+
+const sectionIcons = {
+  frontend: Terminal,
+  backend: Cpu,
+  tools: Wrench,
+  soft: Heart
+}
+
+const sectionTitles = {
+  frontend: 'Frontend',
+  backend: 'Backend',
+  tools: 'Herramientas',
+  soft: 'Habilidades Blandas'
+}
 
 export function SkillsSection() {
-  const [activeSkillTab, setActiveSkillTab] = useState("frontend")
-
+  const [activeCategory, setActiveCategory] = useState<string>('frontend')
+  
   return (
-    <section id="habilidades" className="py-20 px-4 relative">
-      <div className="absolute inset-0 bg-gradient-to-r from-green-500/5 via-transparent to-emerald-500/5"></div>
+    <section id="habilidades" className="min-h-screen py-20 relative">
+      <div className="cyber-grid" />
       
-      <div className="container mx-auto max-w-6xl relative z-10">
-        <motion.h2 
-          className="text-5xl md:text-6xl font-bold text-center mb-16 text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-600 glow-text"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-        >
-          HABILIDADES
-        </motion.h2>
-
-        {/* Tabs */}
-        <div className="flex justify-center mb-12">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 p-2 bg-black/60 rounded-2xl border border-green-500/30">
-            {[
-              { id: "frontend", label: "Frontend" },
-              { id: "backend", label: "Backend" },
-              { id: "tools", label: "Herramientas" },
-              { id: "soft", label: "Soft Skills" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveSkillTab(tab.id)}
-                className={`px-6 py-3 text-sm font-medium rounded-xl border transition-all duration-300 ${
-                  activeSkillTab === tab.id
-                    ? "border-green-400 bg-green-500/20 text-green-300 shadow-[0_0_20px_rgba(34,197,94,0.4)]"
-                    : "border-green-500/40 bg-green-500/10 text-green-300 hover:bg-green-500/20"
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Skills Grid */}
-        <motion.div 
-          className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"
-          key={activeSkillTab}
+      <div className="max-w-6xl mx-auto px-6 relative z-10">
+        <motion.div
           initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.3 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          className="terminal-panel"
         >
-          {skills[activeSkillTab as keyof typeof skills]?.map((skill: Skill, index: number) => (
-            <motion.div
-              key={skill.name}
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: index * 0.1 }}
-              whileHover={{ scale: 1.1, y: -10 }}
-              className="group cursor-pointer"
-            >
-              <div className="relative bg-black/90 backdrop-blur-xl rounded-2xl p-6 text-center border border-green-500/30 shadow-[0_0_20px_rgba(34,197,94,0.2)] group-hover:shadow-[0_0_40px_rgba(34,197,94,0.4)] transition-all duration-300">
-                <div className="w-16 h-16 mx-auto mb-4 rounded-xl bg-green-500/20 flex items-center justify-center border border-green-500/40 group-hover:shadow-[0_0_30px_rgba(34,197,94,0.6)] float">
-                  <skill.icon className="h-8 w-8 text-green-400 group-hover:text-green-300 transition-colors" />
-                </div>
-                <h3 className="font-semibold text-green-300 group-hover:text-green-200 transition-colors text-sm leading-tight glow-text">
-                  {skill.name}
-                </h3>
+          <div className="matrix-window-header mb-8">
+            <div className="matrix-window-dot" />
+            <div className="matrix-window-dot" />
+            <div className="matrix-window-dot" />
+            <span className="text-matrix-green font-mono text-sm ml-2">$ ls skills/ --recursive</span>
+          </div>
+          
+          <div className="flex items-center gap-3 mb-8">
+            <Terminal className="text-matrix-green" size={28} />
+            <h2 className="text-3xl font-mono font-bold text-matrix-green glitch-text">Habilidades Técnicas</h2>
+          </div>
+          
+          {/* Category Navigation */}
+          <div className="flex flex-wrap gap-2 mb-8 border-b border-matrix-green/30 pb-4">
+            {Object.keys(skills).map((category) => {
+              const Icon = sectionIcons[category as keyof typeof sectionIcons]
+              const isActive = activeCategory === category
+              
+              return (
+                <button
+                  key={category}
+                  onClick={() => setActiveCategory(category)}
+                  className={`flex items-center gap-2 px-4 py-2 font-mono text-sm border rounded transition-all duration-300 ${
+                    isActive
+                      ? 'border-matrix-green bg-matrix-green text-black'
+                      : 'border-matrix-green/30 text-matrix-green hover:border-matrix-green hover:bg-matrix-green/10'
+                  }`}
+                >
+                  <Icon size={16} />
+                  {sectionTitles[category as keyof typeof sectionTitles]}
+                </button>
+              )
+            })}
+          </div>
+          
+          {/* Skills Grid */}
+          <motion.div
+            key={activeCategory}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.3 }}
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"
+          >
+            {skills[activeCategory as keyof typeof skills].map((skill, index) => {
+              const IconComponent = skill.icon
+              
+              return (
+                <motion.div
+                  key={skill.name}
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ delay: index * 0.1 }}
+                  whileHover={{ 
+                    scale: 1.05,
+                    boxShadow: `0 0 20px ${skill.color}30`
+                  }}
+                  className="matrix-window group cursor-pointer"
+                >
+                  <div className="p-4 flex flex-col items-center text-center space-y-3 h-full">
+                    <div 
+                      className="p-3 rounded-lg transition-all duration-300 group-hover:scale-110"
+                      style={{ 
+                        backgroundColor: skill.bgColor,
+                        color: skill.color,
+                        border: `1px solid ${skill.color}30`
+                      }}
+                    >
+                      <IconComponent size={24} />
+                    </div>
+                    
+                    <div>
+                      <h3 
+                        className="font-mono font-bold text-sm group-hover:text-white transition-colors"
+                        style={{ color: skill.color }}
+                      >
+                        {skill.name}
+                      </h3>
+                    </div>
+                    
+                    {/* Animated progress bar */}
+                    <div className="w-full bg-gray-800 rounded-full h-1 overflow-hidden">
+                      <motion.div
+                        className="h-full rounded-full"
+                        style={{ backgroundColor: skill.color }}
+                        initial={{ width: '0%' }}
+                        animate={{ width: '85%' }}
+                        transition={{ delay: index * 0.1 + 0.5, duration: 1 }}
+                      />
+                    </div>
+                  </div>
+                </motion.div>
+              )
+            })}
+          </motion.div>
+          
+          {/* Skills Summary */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.6 }}
+            className="mt-12 pt-8 border-t border-matrix-green/30"
+          >
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 text-center">
+              {Object.entries(skills).map(([category, skillList]) => {
+                const Icon = sectionIcons[category as keyof typeof sectionIcons]
+                return (
+                  <div key={category} className="space-y-2">
+                    <Icon className="text-matrix-green mx-auto" size={24} />
+                    <div className="text-white font-mono text-2xl font-bold">
+                      {skillList.length}
+                    </div>
+                    <div className="text-matrix-green font-mono text-xs uppercase tracking-wider">
+                      {sectionTitles[category as keyof typeof sectionTitles]}
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+          </motion.div>
+          
+          {/* Command Line Simulation */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.8 }}
+            className="mt-8 p-4 bg-black/50 border border-matrix-green/30 rounded font-mono text-sm"
+          >
+            <div className="space-y-1">
+              <div className="text-matrix-green">
+                $ grep -r "expertise" ./skills/
               </div>
-            </motion.div>
-          ))}
+              <div className="text-gray-300">
+                ./skills/frontend: React, TypeScript, Next.js encontrados
+              </div>
+              <div className="text-gray-300">
+                ./skills/backend: Node.js, Python, bases de datos encontrados
+              </div>
+              <div className="text-gray-300">
+                ./skills/tools: Git, Docker, herramientas de desarrollo encontrados
+              </div>
+              <div className="text-matrix-green animate-pulse">
+                $ _
+              </div>
+            </div>
+          </motion.div>
         </motion.div>
       </div>
     </section>
   )
-} 
+}
