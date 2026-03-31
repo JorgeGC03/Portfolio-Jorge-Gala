@@ -2,113 +2,204 @@
 
 import { motion } from "framer-motion"
 import { skills } from "@/data/skills"
+import { useState } from "react"
+
+const categoryTitles = {
+  frontend: "Frontend Development",
+  backend: "Backend Development", 
+  tools: "Herramientas & DevOps",
+  soft: "Habilidades Blandas"
+}
+
+const categoryIcons = {
+  frontend: "🎨",
+  backend: "⚡",
+  tools: "🛠️",
+  soft: "🧠"
+}
 
 export function SkillsSection() {
-  const skillCategories = [
-    { key: 'frontend', title: 'Frontend', skills: skills.frontend },
-    { key: 'backend', title: 'Backend', skills: skills.backend },
-    { key: 'tools', title: 'Herramientas', skills: skills.tools },
-    { key: 'soft', title: 'Soft Skills', skills: skills.soft }
-  ]
+  const [activeCategory, setActiveCategory] = useState<string | null>(null)
 
   return (
-    <section id="habilidades" className="py-32 relative">
-      <div className="absolute inset-0 sunburst-bg"></div>
-      
-      <div className="container mx-auto px-6 relative z-10">
+    <section id="habilidades" className="py-20 relative z-10">
+      {/* Background decorations */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden">
         <motion.div
-          initial={{ opacity: 0, y: 50 }}
+          className="absolute top-20 left-10 w-32 h-32 bg-gradient-to-r from-purple-500/5 to-blue-500/5 rounded-full"
+          animate={{
+            scale: [1, 1.2, 1],
+            rotate: [0, 180, 360]
+          }}
+          transition={{ duration: 12, repeat: Infinity, ease: "linear" }}
+        />
+        <motion.div
+          className="absolute bottom-32 right-16 w-20 h-20 bg-gradient-to-r from-blue-400/10 to-purple-400/10 rounded-full planet-decoration"
+        />
+      </div>
+
+      <div className="container mx-auto px-4 max-w-7xl">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
-          className="text-center mb-20"
+          className="text-center mb-16"
         >
-          <div className="art-deco-border inline-block px-8 py-4 mb-6">
-            <h2 className="text-4xl md:text-5xl font-serif text-gatsby-gold">
-              Habilidades
-            </h2>
-          </div>
-          <div className="gold-divider mx-auto"></div>
+          <h2 className="text-4xl md:text-5xl font-bold mb-4 cosmic-gradient">
+            Habilidades Técnicas
+          </h2>
+          <p className="text-xl text-gray-300 mb-6">
+            Mi arsenal de tecnologías y herramientas
+          </p>
+          <div className="w-24 h-1 bg-gradient-to-r from-purple-500 to-blue-400 mx-auto rounded-full" />
         </motion.div>
-        
-        <div className="max-w-7xl mx-auto">
-          {skillCategories.map((category, categoryIndex) => (
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 gap-8">
+          {Object.entries(skills).map(([category, categorySkills], categoryIndex) => (
             <motion.div
-              key={category.key}
+              key={category}
               initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: categoryIndex * 0.2 }}
-              className="mb-16 last:mb-0"
+              className="relative"
+              onMouseEnter={() => setActiveCategory(category)}
+              onMouseLeave={() => setActiveCategory(null)}
             >
-              <div className="text-center mb-12">
-                <h3 className="text-2xl md:text-3xl font-serif text-gatsby-gold mb-4">
-                  {category.title}
-                </h3>
-                <div className="w-24 h-1 bg-gatsby-gold mx-auto rounded-full"></div>
-              </div>
-              
-              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-6">
-                {category.skills.map((skill, skillIndex) => (
+              <div className="floating-card bg-space-card backdrop-blur-sm border border-purple-500/20 rounded-2xl p-6 hover:border-purple-400/40 transition-all duration-300 group relative overflow-hidden">
+                {/* Category header */}
+                <div className="text-center mb-6">
                   <motion.div
-                    key={skillIndex}
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    transition={{ 
-                      duration: 0.6, 
-                      delay: categoryIndex * 0.2 + skillIndex * 0.1 
+                    className="text-4xl mb-3"
+                    animate={{
+                      scale: activeCategory === category ? 1.2 : 1,
+                      rotate: activeCategory === category ? 10 : 0
                     }}
-                    className="gatsby-skill-card p-6 text-center group cursor-pointer"
-                    style={{
-                      backgroundColor: skill.bgColor + '20',
-                      borderColor: skill.color
-                    }}
+                    transition={{ duration: 0.3 }}
                   >
-                    <div 
-                      className="w-12 h-12 mx-auto mb-4 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform duration-300"
-                      style={{
-                        backgroundColor: skill.color + '30',
-                        color: skill.color
-                      }}
-                    >
-                      <skill.icon className="w-6 h-6" />
-                    </div>
-                    
-                    <h4 
-                      className="font-medium text-sm group-hover:scale-105 transition-transform duration-300"
-                      style={{ color: skill.color }}
-                    >
-                      {skill.name}
-                    </h4>
-                    
-                    <div className="absolute inset-0 bg-gradient-to-br opacity-0 group-hover:opacity-10 transition-opacity duration-300 rounded"
-                         style={{
-                           background: `linear-gradient(135deg, ${skill.color}, transparent)`
-                         }}>
-                    </div>
+                    {categoryIcons[category as keyof typeof categoryIcons]}
                   </motion.div>
-                ))}
+                  <h3 className="text-lg font-bold text-white group-hover:text-purple-300 transition-colors">
+                    {categoryTitles[category as keyof typeof categoryTitles]}
+                  </h3>
+                </div>
+
+                {/* Skills grid */}
+                <div className="grid grid-cols-2 gap-3">
+                  {categorySkills.map((skill, index) => (
+                    <motion.div
+                      key={skill.name}
+                      initial={{ opacity: 0, scale: 0.8 }}
+                      whileInView={{ opacity: 1, scale: 1 }}
+                      transition={{ duration: 0.5, delay: (categoryIndex * 0.1) + (index * 0.1) }}
+                      whileHover={{ 
+                        scale: 1.05,
+                        y: -2
+                      }}
+                      className="relative group/skill"
+                    >
+                      <div 
+                        className="p-3 rounded-xl border transition-all duration-300 cursor-pointer"
+                        style={{
+                          backgroundColor: skill.bgColor,
+                          borderColor: `${skill.color}40`
+                        }}
+                      >
+                        <div className="flex flex-col items-center text-center">
+                          <div className="mb-2 relative">
+                            <skill.icon 
+                              className="w-6 h-6 transition-all duration-300 group-hover/skill:scale-110" 
+                              style={{ color: skill.color }}
+                            />
+                            
+                            {/* Skill name tooltip */}
+                            <motion.div
+                              className="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-gray-900 text-white text-xs px-2 py-1 rounded shadow-lg opacity-0 group-hover/skill:opacity-100 pointer-events-none z-20 whitespace-nowrap"
+                              initial={{ opacity: 0, y: 5 }}
+                              whileHover={{ opacity: 1, y: 0 }}
+                            >
+                              {skill.name}
+                            </motion.div>
+                          </div>
+                          
+                          <span 
+                            className="text-xs font-medium transition-colors duration-300"
+                            style={{ color: skill.color }}
+                          >
+                            {skill.name.length > 8 ? `${skill.name.substring(0, 8)}...` : skill.name}
+                          </span>
+                        </div>
+                        
+                        {/* Hover glow effect */}
+                        <motion.div
+                          className="absolute inset-0 rounded-xl opacity-0 group-hover/skill:opacity-30 transition-opacity duration-300"
+                          style={{
+                            background: `radial-gradient(circle at center, ${skill.color}20, transparent)`
+                          }}
+                        />
+                      </div>
+                    </motion.div>
+                  ))}
+                </div>
+
+                {/* Category background decoration */}
+                <motion.div
+                  className="absolute -top-4 -right-4 w-16 h-16 bg-gradient-to-r from-purple-500/10 to-blue-500/10 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                  animate={{
+                    rotate: 360,
+                    scale: [1, 1.1, 1]
+                  }}
+                  transition={{
+                    rotate: { duration: 8, repeat: Infinity, ease: "linear" },
+                    scale: { duration: 3, repeat: Infinity, ease: "easeInOut" }
+                  }}
+                />
               </div>
+
+              {/* Floating particles around active category */}
+              {activeCategory === category && (
+                <motion.div
+                  className="absolute -inset-8 pointer-events-none"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                >
+                  {[...Array(6)].map((_, i) => (
+                    <motion.div
+                      key={i}
+                      className="absolute w-1 h-1 bg-purple-400 rounded-full"
+                      style={{
+                        top: `${20 + (i * 10)}%`,
+                        left: `${10 + (i * 15)}%`
+                      }}
+                      animate={{
+                        y: [0, -10, 0],
+                        opacity: [0.3, 1, 0.3],
+                        scale: [1, 1.5, 1]
+                      }}
+                      transition={{
+                        duration: 2,
+                        repeat: Infinity,
+                        delay: i * 0.3,
+                        ease: "easeInOut"
+                      }}
+                    />
+                  ))}
+                </motion.div>
+              )}
             </motion.div>
           ))}
         </div>
-        
+
+        {/* Bottom decorative element */}
         <motion.div
-          initial={{ opacity: 0, y: 50 }}
+          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
-          className="text-center mt-20"
+          transition={{ duration: 0.8, delay: 0.8 }}
+          className="text-center mt-16"
         >
-          <div className="gatsby-card p-8 max-w-3xl mx-auto">
-            <h3 className="text-2xl font-serif text-gatsby-gold mb-6">
-              Enfoque Tecnológico
-            </h3>
-            <p className="text-gatsby-cream/90 leading-relaxed">
-              Mi experiencia abarca desde el desarrollo frontend moderno con React y Next.js, 
-              hasta soluciones backend robustas con Node.js y bases de datos. Me especializo 
-              en crear aplicaciones escalables, mantenibles y con excelente experiencia de usuario, 
-              siempre manteniéndome actualizado con las últimas tendencias y mejores prácticas 
-              de la industria.
-            </p>
-          </div>
+          <p className="text-gray-400 italic">
+            "La tecnología es solo una herramienta. La verdadera magia ocurre cuando se combina con creatividad y pasión."
+          </p>
         </motion.div>
       </div>
     </section>

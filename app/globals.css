@@ -3,352 +3,255 @@
 @tailwind utilities;
 
 :root {
-  --gatsby-black: #1a1a2e;
-  --gatsby-gold: #d4af37;
-  --gatsby-cream: #f5f0dc;
-  --gatsby-navy: #16213e;
+  --space-dark: #0a0a2e;
+  --space-purple: #4a0e78;
+  --space-blue: #1a237e;
+  --nebula-gradient: linear-gradient(135deg, #4a0e78 0%, #1a237e 50%, #0a0a2e 100%);
+  --star-color: #ffffff;
+  --gold-accent: #ffd700;
 }
 
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;400;500;600;700;800;900&family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');
+* {
+  box-sizing: border-box;
+}
 
 body {
-  font-family: 'Inter', sans-serif;
-  background: var(--gatsby-black);
-  color: var(--gatsby-cream);
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  background: var(--space-dark);
+  color: white;
+  overflow-x: hidden;
 }
 
-.font-serif {
-  font-family: 'Playfair Display', serif;
+.bg-space-dark {
+  background: var(--space-dark);
 }
 
-/* Custom Color Classes */
-.bg-gatsby-black { background-color: var(--gatsby-black); }
-.bg-gatsby-gold { background-color: var(--gatsby-gold); }
-.bg-gatsby-cream { background-color: var(--gatsby-cream); }
-.bg-gatsby-navy { background-color: var(--gatsby-navy); }
-.text-gatsby-black { color: var(--gatsby-black); }
-.text-gatsby-gold { color: var(--gatsby-gold); }
-.text-gatsby-cream { color: var(--gatsby-cream); }
-.text-gatsby-navy { color: var(--gatsby-navy); }
-
-/* Art Deco Elements */
-.art-deco-border {
-  position: relative;
-  background: linear-gradient(45deg, transparent 25%, var(--gatsby-gold) 25%, var(--gatsby-gold) 50%, transparent 50%, transparent 75%, var(--gatsby-gold) 75%);
-  background-size: 4px 4px;
-  padding: 2px;
+.bg-space-card {
+  background: rgba(74, 14, 120, 0.1);
 }
 
-.art-deco-border::before {
-  content: '';
+.cosmic-gradient {
+  background: linear-gradient(135deg, #ffffff 0%, #e1c7ff 25%, #b794f6 50%, #667eea 75%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.nebula-bg {
+  background: var(--nebula-gradient);
+}
+
+/* Floating animation for cards */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  33% {
+    transform: translateY(-10px) rotate(0.5deg);
+  }
+  66% {
+    transform: translateY(-5px) rotate(-0.5deg);
+  }
+}
+
+.floating-card {
+  animation: float 6s ease-in-out infinite;
+}
+
+.floating-card:nth-child(even) {
+  animation-delay: -2s;
+  animation-duration: 8s;
+}
+
+.floating-card:nth-child(3n) {
+  animation-delay: -4s;
+  animation-duration: 7s;
+}
+
+/* Orbital rotation animation */
+@keyframes orbit {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.orbit-slow {
+  animation: orbit 20s linear infinite;
+}
+
+.orbit-medium {
+  animation: orbit 15s linear infinite;
+}
+
+.orbit-fast {
+  animation: orbit 10s linear infinite;
+}
+
+/* Twinkling stars */
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+.star {
   position: absolute;
-  inset: 0;
-  background: var(--gatsby-black);
-  z-index: -1;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle 2s ease-in-out infinite;
 }
 
-.gold-divider {
-  width: 200px;
-  height: 4px;
-  background: linear-gradient(90deg, transparent, var(--gatsby-gold), transparent);
+.star:nth-child(odd) {
+  animation-delay: -1s;
+  animation-duration: 3s;
+}
+
+.star:nth-child(3n) {
+  animation-delay: -0.5s;
+  animation-duration: 2.5s;
+}
+
+/* Glow effect */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(116, 75, 162, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(116, 75, 162, 0.6), 0 0 40px rgba(102, 126, 234, 0.3);
+  }
+}
+
+.glow-pulse {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+/* Navigation specific */
+.nav-link {
   position: relative;
-}
-
-.gold-divider::before,
-.gold-divider::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 20px;
-  height: 20px;
-  background: var(--gatsby-gold);
-  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
-}
-
-.gold-divider::before {
-  left: -30px;
-}
-
-.gold-divider::after {
-  right: -30px;
-}
-
-/* Sunburst Pattern */
-.sunburst-bg {
-  background-image: conic-gradient(from 0deg at 50% 50%, 
-    var(--gatsby-gold) 0deg, 
-    transparent 15deg, 
-    transparent 165deg, 
-    var(--gatsby-gold) 180deg, 
-    transparent 195deg, 
-    transparent 345deg, 
-    var(--gatsby-gold) 360deg);
-  opacity: 0.1;
-}
-
-/* Geometric Patterns */
-.gatsby-pattern {
-  background-image: 
-    linear-gradient(45deg, var(--gatsby-gold) 25%, transparent 25%),
-    linear-gradient(-45deg, var(--gatsby-gold) 25%, transparent 25%),
-    linear-gradient(45deg, transparent 75%, var(--gatsby-gold) 75%),
-    linear-gradient(-45deg, transparent 75%, var(--gatsby-gold) 75%);
-  background-size: 20px 20px;
-  background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
-  opacity: 0.05;
-}
-
-/* Card Styles */
-.gatsby-card {
-  background: linear-gradient(135deg, var(--gatsby-navy) 0%, rgba(26, 26, 46, 0.8) 100%);
-  border: 2px solid var(--gatsby-gold);
-  border-radius: 0;
-  position: relative;
-  backdrop-filter: blur(10px);
-  box-shadow: 0 20px 40px rgba(212, 175, 55, 0.1);
-}
-
-.gatsby-card::before {
-  content: '';
-  position: absolute;
-  top: -2px;
-  left: -2px;
-  right: -2px;
-  bottom: -2px;
-  background: linear-gradient(45deg, var(--gatsby-gold), transparent, var(--gatsby-gold));
-  border-radius: inherit;
-  z-index: -1;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.gatsby-card:hover::before {
-  opacity: 0.3;
-}
-
-.gatsby-hero-card {
-  background: linear-gradient(135deg, rgba(22, 33, 62, 0.9) 0%, rgba(26, 26, 46, 0.7) 100%);
-  border: 3px solid var(--gatsby-gold);
-  backdrop-filter: blur(15px);
-  position: relative;
-  overflow: hidden;
-}
-
-.gatsby-hero-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.2), transparent);
-  transition: left 0.8s ease;
-}
-
-.gatsby-hero-card:hover::before {
-  left: 100%;
-}
-
-.gatsby-skill-card {
-  background: linear-gradient(135deg, var(--gatsby-navy) 0%, rgba(26, 26, 46, 0.9) 100%);
-  border: 1px solid var(--gatsby-gold);
   transition: all 0.3s ease;
-  position: relative;
-  overflow: hidden;
+  color: rgba(255, 255, 255, 0.7);
 }
 
-.gatsby-skill-card::before {
+.nav-link:hover {
+  color: #b794f6;
+}
+
+.nav-link.active {
+  color: #ffffff;
+}
+
+.nav-link.active::after {
   content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #b794f6, #667eea);
+  border-radius: 2px;
+}
+
+/* Parallax depth layers */
+.parallax-layer {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  background: linear-gradient(45deg, var(--gatsby-gold), transparent);
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  z-index: -1;
+  pointer-events: none;
 }
 
-.gatsby-skill-card:hover {
-  transform: translateY(-5px) scale(1.05);
-  box-shadow: 0 15px 30px rgba(212, 175, 55, 0.3);
+.parallax-far {
+  transform: translateZ(-3px) scale(4);
 }
 
-.gatsby-skill-card:hover::before {
-  opacity: 0.1;
+.parallax-mid {
+  transform: translateZ(-2px) scale(3);
 }
 
-.gatsby-experience-card {
-  background: linear-gradient(135deg, var(--gatsby-navy) 0%, rgba(26, 26, 46, 0.8) 100%);
-  border: 2px solid var(--gatsby-gold);
-  clip-path: polygon(20px 0%, 100% 0%, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0% 100%, 0% 20px);
-  position: relative;
-  transition: transform 0.3s ease;
+.parallax-near {
+  transform: translateZ(-1px) scale(2);
 }
 
-.gatsby-experience-card:hover {
-  transform: translateY(-10px);
-}
-
-.gatsby-project-card {
-  background: linear-gradient(135deg, var(--gatsby-navy) 0%, rgba(26, 26, 46, 0.8) 100%);
-  border: 2px solid var(--gatsby-gold);
-  clip-path: polygon(0% 0%, calc(100% - 30px) 0%, 100% 30px, 100% 100%, 30px 100%, 0% calc(100% - 30px));
-  position: relative;
-  transition: all 0.3s ease;
-  overflow: hidden;
-}
-
-.gatsby-project-card::before {
-  content: '';
-  position: absolute;
-  top: -50%;
-  left: -50%;
-  width: 200%;
-  height: 200%;
-  background: conic-gradient(from 0deg at 50% 50%, transparent, var(--gatsby-gold), transparent);
-  opacity: 0;
-  transition: all 0.5s ease;
-  animation: rotate 20s linear infinite;
-}
-
-.gatsby-project-card:hover::before {
-  opacity: 0.1;
-}
-
-.gatsby-project-card:hover {
-  transform: translateY(-10px) scale(1.02);
-  box-shadow: 0 25px 50px rgba(212, 175, 55, 0.2);
-}
-
-.gatsby-contact-info,
-.gatsby-contact-form {
-  background: linear-gradient(135deg, var(--gatsby-navy) 0%, rgba(26, 26, 46, 0.8) 100%);
-  border: 2px solid var(--gatsby-gold);
-  clip-path: polygon(30px 0%, 100% 0%, 100% calc(100% - 30px), calc(100% - 30px) 100%, 0% 100%, 0% 30px);
-}
-
-/* Tech Tags */
-.gatsby-tech-tag {
-  position: relative;
-  overflow: hidden;
-  transition: all 0.3s ease;
-}
-
-.gatsby-tech-tag::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, var(--gatsby-gold), transparent);
-  transition: left 0.3s ease;
-}
-
-.gatsby-tech-tag:hover::before {
-  left: 100%;
-}
-
-/* Input Styles */
-.gatsby-input {
-  background: rgba(26, 26, 46, 0.5) !important;
-  border: 1px solid var(--gatsby-gold) !important;
-  color: var(--gatsby-cream) !important;
-  transition: all 0.3s ease !important;
-}
-
-.gatsby-input:focus {
-  border-color: var(--gatsby-gold) !important;
-  box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2) !important;
-  background: rgba(22, 33, 62, 0.7) !important;
-}
-
-.gatsby-input::placeholder {
-  color: rgba(245, 240, 220, 0.5) !important;
-}
-
-/* Animations */
-@keyframes rotate {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-@keyframes shimmer {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(100%); }
-}
-
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
+/* Planet decorations */
+@keyframes planet-float {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px) rotate(0deg);
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+  25% {
+    transform: translateY(-20px) translateX(10px) rotate(90deg);
+  }
+  50% {
+    transform: translateY(-10px) translateX(20px) rotate(180deg);
+  }
+  75% {
+    transform: translateY(-25px) translateX(5px) rotate(270deg);
   }
 }
 
-@keyframes goldPulse {
-  0%, 100% { box-shadow: 0 0 20px rgba(212, 175, 55, 0.3); }
-  50% { box-shadow: 0 0 40px rgba(212, 175, 55, 0.6); }
+.planet-decoration {
+  animation: planet-float 12s ease-in-out infinite;
+  opacity: 0.6;
 }
 
-.animate-shimmer {
-  animation: shimmer 2s ease-in-out infinite;
+.planet-decoration:nth-child(2) {
+  animation-delay: -4s;
+  animation-duration: 15s;
 }
 
-.animate-fadeInUp {
-  animation: fadeInUp 0.8s ease-out forwards;
+.planet-decoration:nth-child(3) {
+  animation-delay: -8s;
+  animation-duration: 18s;
 }
 
-.animate-goldPulse {
-  animation: goldPulse 2s ease-in-out infinite;
-}
-
-/* Scrollbar */
+/* Scrollbar styling */
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--gatsby-black);
+  background: var(--space-dark);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--gatsby-gold);
+  background: linear-gradient(45deg, var(--space-purple), var(--space-blue));
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #b8941f;
+  background: linear-gradient(45deg, #6d28d9, #3730a3);
 }
 
-/* Responsive */
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Mobile optimizations */
 @media (max-width: 768px) {
-  .art-deco-border {
-    padding: 1px;
-    background-size: 2px 2px;
+  .floating-card {
+    animation-duration: 4s;
   }
   
-  .gold-divider {
-    width: 150px;
-    height: 3px;
+  .orbit-slow {
+    animation-duration: 15s;
   }
   
-  .gold-divider::before,
-  .gold-divider::after {
-    width: 15px;
-    height: 15px;
+  .orbit-medium {
+    animation-duration: 12s;
   }
   
-  .gatsby-project-card,
-  .gatsby-experience-card,
-  .gatsby-contact-info,
-  .gatsby-contact-form {
-    clip-path: none;
+  .orbit-fast {
+    animation-duration: 8s;
   }
 }

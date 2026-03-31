@@ -1,215 +1,242 @@
 "use client"
 
+import { useEffect, useRef } from "react"
 import { motion } from "framer-motion"
-import { useEffect, useState } from "react"
 
 export function BackgroundEffects() {
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
+  const canvasRef = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      setMousePosition({ x: e.clientX, y: e.clientY })
+    const canvas = canvasRef.current
+    if (!canvas) return
+
+    const ctx = canvas.getContext("2d")
+    if (!ctx) return
+
+    const resizeCanvas = () => {
+      canvas.width = window.innerWidth
+      canvas.height = window.innerHeight
     }
 
-    window.addEventListener("mousemove", handleMouseMove)
-    return () => window.removeEventListener("mousemove", handleMouseMove)
+    resizeCanvas()
+    window.addEventListener("resize", resizeCanvas)
+
+    // Stars array
+    const stars: Array<{
+      x: number
+      y: number
+      size: number
+      opacity: number
+      twinkleSpeed: number
+      phase: number
+    }> = []
+
+    // Create stars
+    const createStars = () => {
+      for (let i = 0; i < 200; i++) {
+        stars.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          size: Math.random() * 2 + 0.5,
+          opacity: Math.random() * 0.8 + 0.2,
+          twinkleSpeed: Math.random() * 0.02 + 0.01,
+          phase: Math.random() * Math.PI * 2,
+        })
+      }
+    }
+
+    createStars()
+
+    // Animation loop
+    const animate = () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height)
+
+      // Draw nebula background gradient
+      const gradient = ctx.createRadialGradient(
+        canvas.width * 0.5,
+        canvas.height * 0.3,
+        0,
+        canvas.width * 0.5,
+        canvas.height * 0.3,
+        canvas.width
+      )
+      gradient.addColorStop(0, "rgba(74, 14, 120, 0.3)")
+      gradient.addColorStop(0.5, "rgba(26, 35, 126, 0.2)")
+      gradient.addColorStop(1, "rgba(10, 10, 46, 0.1)")
+
+      ctx.fillStyle = gradient
+      ctx.fillRect(0, 0, canvas.width, canvas.height)
+
+      // Draw twinkling stars
+      stars.forEach((star) => {
+        star.phase += star.twinkleSpeed
+        const twinkle = (Math.sin(star.phase) + 1) * 0.5
+        const currentOpacity = star.opacity * twinkle
+
+        ctx.save()
+        ctx.globalAlpha = currentOpacity
+        ctx.fillStyle = "white"
+        ctx.shadowColor = "white"
+        ctx.shadowBlur = star.size * 2
+        ctx.beginPath()
+        ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2)
+        ctx.fill()
+        ctx.restore()
+      })
+
+      requestAnimationFrame(animate)
+    }
+
+    animate()
+
+    return () => {
+      window.removeEventListener("resize", resizeCanvas)
+    }
   }, [])
 
   return (
-    <div className="fixed inset-0 pointer-events-none overflow-hidden">
-      {/* Main background gradient */}
-      <div className="absolute inset-0 bg-gradient-to-br from-gatsby-black via-gatsby-navy to-gatsby-black" />
+    <div className="fixed inset-0 -z-10">
+      {/* Main space background */}
+      <div className="absolute inset-0 bg-gradient-to-b from-space-dark via-purple-900/20 to-space-dark" />
       
-      {/* Animated geometric patterns */}
-      <div className="absolute inset-0">
-        {/* Large sunburst pattern */}
+      {/* Animated canvas for stars */}
+      <canvas
+        ref={canvasRef}
+        className="absolute inset-0 w-full h-full"
+      />
+      
+      {/* Floating planet decorations */}
+      <div className="absolute inset-0 overflow-hidden">
+        {/* Large planet in top right */}
         <motion.div
-          className="absolute top-20 right-20 w-96 h-96 sunburst-bg rounded-full"
+          className="absolute -top-20 -right-20 w-40 h-40 planet-decoration"
+          style={{
+            background: "radial-gradient(circle at 30% 30%, rgba(147, 51, 234, 0.4), rgba(79, 70, 229, 0.3), rgba(30, 27, 75, 0.2))",
+            borderRadius: "50%",
+            filter: "blur(1px)",
+          }}
           animate={{
             rotate: 360,
             scale: [1, 1.1, 1],
           }}
           transition={{
-            rotate: { duration: 60, ease: "linear", repeat: Infinity },
-            scale: { duration: 8, ease: "easeInOut", repeat: Infinity },
+            rotate: { duration: 20, repeat: Infinity, ease: "linear" },
+            scale: { duration: 8, repeat: Infinity, ease: "easeInOut" },
           }}
         />
         
-        {/* Secondary sunburst */}
+        {/* Medium planet in bottom left */}
         <motion.div
-          className="absolute bottom-32 left-32 w-64 h-64 sunburst-bg rounded-full"
+          className="absolute -bottom-10 -left-10 w-24 h-24 planet-decoration"
+          style={{
+            background: "radial-gradient(circle at 40% 20%, rgba(59, 130, 246, 0.5), rgba(147, 51, 234, 0.3), rgba(30, 27, 75, 0.2))",
+            borderRadius: "50%",
+            filter: "blur(0.5px)",
+          }}
           animate={{
             rotate: -360,
-            scale: [1.1, 1, 1.1],
+            y: [0, -20, 0],
           }}
           transition={{
-            rotate: { duration: 45, ease: "linear", repeat: Infinity },
-            scale: { duration: 6, ease: "easeInOut", repeat: Infinity },
+            rotate: { duration: 25, repeat: Infinity, ease: "linear" },
+            y: { duration: 6, repeat: Infinity, ease: "easeInOut" },
           }}
         />
         
-        {/* Art Deco geometric pattern overlay */}
-        <div className="absolute inset-0 gatsby-pattern" />
+        {/* Small planets scattered */}
+        <motion.div
+          className="absolute top-1/4 right-1/4 w-8 h-8 planet-decoration"
+          style={{
+            background: "radial-gradient(circle at 50% 50%, rgba(234, 179, 8, 0.6), rgba(147, 51, 234, 0.2))",
+            borderRadius: "50%",
+            filter: "blur(0.5px)",
+          }}
+          animate={{
+            rotate: 360,
+            x: [0, 10, -5, 0],
+            y: [0, -10, 5, 0],
+          }}
+          transition={{
+            rotate: { duration: 15, repeat: Infinity, ease: "linear" },
+            x: { duration: 7, repeat: Infinity, ease: "easeInOut" },
+            y: { duration: 9, repeat: Infinity, ease: "easeInOut" },
+          }}
+        />
         
-        {/* Floating geometric shapes */}
-        {Array.from({ length: 12 }).map((_, i) => (
+        <motion.div
+          className="absolute bottom-1/3 right-1/5 w-6 h-6 planet-decoration"
+          style={{
+            background: "radial-gradient(circle at 30% 70%, rgba(16, 185, 129, 0.4), rgba(59, 130, 246, 0.3))",
+            borderRadius: "50%",
+            filter: "blur(0.3px)",
+          }}
+          animate={{
+            rotate: -360,
+            scale: [1, 1.2, 0.8, 1],
+          }}
+          transition={{
+            rotate: { duration: 18, repeat: Infinity, ease: "linear" },
+            scale: { duration: 5, repeat: Infinity, ease: "easeInOut" },
+          }}
+        />
+      </div>
+      
+      {/* Orbital rings */}
+      <div className="absolute inset-0 overflow-hidden">
+        <motion.div
+          className="absolute top-1/2 left-1/2 w-96 h-96 border border-purple-400/10 rounded-full"
+          style={{
+            transform: "translate(-50%, -50%)",
+          }}
+          animate={{ rotate: 360 }}
+          transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
+        />
+        
+        <motion.div
+          className="absolute top-1/2 left-1/2 w-80 h-80 border border-blue-400/10 rounded-full"
+          style={{
+            transform: "translate(-50%, -50%)",
+          }}
+          animate={{ rotate: -360 }}
+          transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
+        />
+        
+        <motion.div
+          className="absolute top-1/2 left-1/2 w-64 h-64 border border-purple-300/5 rounded-full"
+          style={{
+            transform: "translate(-50%, -50%)",
+          }}
+          animate={{ rotate: 360 }}
+          transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+        />
+      </div>
+      
+      {/* Particle effects */}
+      <div className="absolute inset-0">
+        {[...Array(20)].map((_, i) => (
           <motion.div
             key={i}
-            className="absolute w-4 h-4 border border-gatsby-gold/20"
+            className="absolute w-1 h-1 bg-white rounded-full"
             style={{
               left: `${Math.random() * 100}%`,
               top: `${Math.random() * 100}%`,
-              clipPath: i % 3 === 0 
-                ? 'polygon(50% 0%, 0% 100%, 100% 100%)' // Triangle
-                : i % 3 === 1 
-                ? 'polygon(20% 0%, 80% 0%, 100% 20%, 100% 80%, 80% 100%, 20% 100%, 0% 80%, 0% 20%)' // Octagon
-                : 'polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%)', // Hexagon
+              opacity: 0.3,
             }}
             animate={{
-              y: [0, -30, 0],
-              rotate: [0, 180, 360],
-              opacity: [0.2, 0.5, 0.2],
+              opacity: [0.3, 1, 0.3],
+              scale: [1, 1.5, 1],
+              y: [0, -20, 0],
             }}
-            transition={{
-              duration: 8 + i * 2,
-              ease: "easeInOut",
-              repeat: Infinity,
-              delay: i * 0.5,
-            }}
+            transition={
+              {
+                duration: 3 + Math.random() * 2,
+                repeat: Infinity,
+                delay: Math.random() * 2,
+                ease: "easeInOut",
+              }
+            }
           />
         ))}
-        
-        {/* Fan/burst lines */}
-        {Array.from({ length: 8 }).map((_, i) => (
-          <motion.div
-            key={`line-${i}`}
-            className="absolute w-px h-32 bg-gradient-to-t from-transparent via-gatsby-gold/30 to-transparent origin-bottom"
-            style={{
-              left: '50%',
-              bottom: '10%',
-              transformOrigin: 'bottom center',
-              transform: `rotate(${i * 45}deg)`,
-            }}
-            animate={{
-              scaleY: [0.5, 1, 0.5],
-              opacity: [0.3, 0.7, 0.3],
-            }}
-            transition={{
-              duration: 4,
-              ease: "easeInOut",
-              repeat: Infinity,
-              delay: i * 0.2,
-            }}
-          />
-        ))}
-        
-        {/* Interactive cursor glow */}
-        <motion.div
-          className="absolute w-64 h-64 rounded-full pointer-events-none"
-          style={{
-            background: `radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, rgba(212, 175, 55, 0.05) 50%, transparent 100%)`,
-            left: mousePosition.x - 128,
-            top: mousePosition.y - 128,
-          }}
-          animate={{
-            scale: [1, 1.2, 1],
-          }}
-          transition={{
-            duration: 2,
-            ease: "easeInOut",
-            repeat: Infinity,
-          }}
-        />
-        
-        {/* Corner ornamental patterns */}
-        <div className="absolute top-0 left-0 w-32 h-32 border-l-2 border-t-2 border-gatsby-gold/30" 
-             style={{
-               clipPath: 'polygon(0% 0%, 20% 0%, 20% 20%, 0% 20%)'
-             }}
-        />
-        <div className="absolute top-0 right-0 w-32 h-32 border-r-2 border-t-2 border-gatsby-gold/30" 
-             style={{
-               clipPath: 'polygon(80% 0%, 100% 0%, 100% 20%, 80% 20%)'
-             }}
-        />
-        <div className="absolute bottom-0 left-0 w-32 h-32 border-l-2 border-b-2 border-gatsby-gold/30" 
-             style={{
-               clipPath: 'polygon(0% 80%, 20% 80%, 20% 100%, 0% 100%)'
-             }}
-        />
-        <div className="absolute bottom-0 right-0 w-32 h-32 border-r-2 border-b-2 border-gatsby-gold/30" 
-             style={{
-               clipPath: 'polygon(80% 80%, 100% 80%, 100% 100%, 80% 100%)'
-             }}
-        />
-        
-        {/* Central decorative rays */}
-        <motion.div
-          className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"
-          animate={{
-            rotate: 360,
-          }}
-          transition={{
-            duration: 120,
-            ease: "linear",
-            repeat: Infinity,
-          }}
-        >
-          {Array.from({ length: 16 }).map((_, i) => (
-            <div
-              key={`ray-${i}`}
-              className="absolute w-1 h-40 bg-gradient-to-t from-transparent via-gatsby-gold/20 to-transparent"
-              style={{
-                transform: `rotate(${i * 22.5}deg) translateY(-20px)`,
-                transformOrigin: '50% 100%',
-              }}
-            />
-          ))}
-        </motion.div>
-        
-        {/* Subtle shimmer effects */}
-        <motion.div
-          className="absolute inset-0 bg-gradient-to-r from-transparent via-gatsby-gold/10 to-transparent"
-          animate={{
-            x: ['-100%', '100%'],
-          }}
-          transition={{
-            duration: 8,
-            ease: "easeInOut",
-            repeat: Infinity,
-            repeatDelay: 5,
-          }}
-        />
-        
-        {/* Art Deco corner flourishes */}
-        <div className="absolute top-10 left-10 w-16 h-16">
-          <div className="absolute inset-0 border-2 border-gatsby-gold/40" 
-               style={{
-                 clipPath: 'polygon(0% 0%, 60% 0%, 100% 40%, 100% 100%, 40% 100%, 0% 60%)'
-               }}
-          />
-        </div>
-        <div className="absolute top-10 right-10 w-16 h-16">
-          <div className="absolute inset-0 border-2 border-gatsby-gold/40" 
-               style={{
-                 clipPath: 'polygon(40% 0%, 100% 0%, 100% 60%, 60% 100%, 0% 100%, 0% 40%)'
-               }}
-          />
-        </div>
-        <div className="absolute bottom-10 left-10 w-16 h-16">
-          <div className="absolute inset-0 border-2 border-gatsby-gold/40" 
-               style={{
-                 clipPath: 'polygon(0% 0%, 60% 0%, 100% 40%, 100% 100%, 40% 100%, 0% 60%)'
-               }}
-          />
-        </div>
-        <div className="absolute bottom-10 right-10 w-16 h-16">
-          <div className="absolute inset-0 border-2 border-gatsby-gold/40" 
-               style={{
-                 clipPath: 'polygon(40% 0%, 100% 0%, 100% 60%, 60% 100%, 0% 100%, 0% 40%)'
-               }}
-          />
-        </div>
       </div>
     </div>
   )
