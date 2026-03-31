@@ -2,179 +2,146 @@
 
 import { motion } from "framer-motion"
 import { personalInfo } from "@/data/personal"
-import { Github, Linkedin, Mail, Download, Terminal, ArrowUp } from "lucide-react"
+import { Github, Linkedin, Mail, Download, Heart } from "lucide-react"
 
 export function FooterFixed() {
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  }
-  
   return (
-    <footer className="relative bg-black border-t border-matrix-green/30 py-12">
-      <div className="cyber-grid opacity-10" />
+    <footer className="py-16 bg-gatsby-navy/50 border-t-2 border-gatsby-gold relative overflow-hidden">
+      <div className="absolute inset-0 gatsby-pattern opacity-5"></div>
       
-      <div className="max-w-6xl mx-auto px-6 relative z-10">
-        <div className="terminal-panel">
-          <div className="matrix-window-header mb-8">
-            <div className="matrix-window-dot" />
-            <div className="matrix-window-dot" />
-            <div className="matrix-window-dot" />
-            <span className="text-matrix-green font-mono text-sm ml-2">$ footer --info</span>
-          </div>
-          
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {/* Contact Info */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="space-y-4"
-            >
-              <div className="flex items-center gap-2 text-matrix-green font-mono mb-4">
-                <Terminal size={20} />
-                <span>Conexiones</span>
-              </div>
-              
-              <div className="space-y-3">
-                <a
+      <div className="container mx-auto px-6 relative z-10">
+        <div className="max-w-6xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12"
+          >
+            <div className="text-center md:text-left">
+              <h3 className="text-2xl font-serif text-gatsby-gold mb-4">
+                {personalInfo.name}
+              </h3>
+              <p className="text-gatsby-cream/80 mb-6">
+                {personalInfo.title}
+              </p>
+              <div className="flex justify-center md:justify-start space-x-6">
+                <motion.a
                   href={personalInfo.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3 text-gray-300 hover:text-matrix-green font-mono text-sm transition-colors group"
+                  whileHover={{ scale: 1.2, rotate: 5 }}
+                  whileTap={{ scale: 0.9 }}
+                  className="text-gatsby-gold hover:text-gatsby-cream transition-colors duration-300"
                 >
-                  <Github size={16} className="group-hover:animate-pulse" />
-                  <span>GitHub</span>
-                  <span className="text-matrix-green/50">→</span>
-                </a>
-                
-                <a
+                  <Github className="w-6 h-6" />
+                </motion.a>
+                <motion.a
                   href={personalInfo.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3 text-gray-300 hover:text-matrix-green font-mono text-sm transition-colors group"
+                  whileHover={{ scale: 1.2, rotate: -5 }}
+                  whileTap={{ scale: 0.9 }}
+                  className="text-gatsby-gold hover:text-gatsby-cream transition-colors duration-300"
                 >
-                  <Linkedin size={16} className="group-hover:animate-pulse" />
-                  <span>LinkedIn</span>
-                  <span className="text-matrix-green/50">→</span>
-                </a>
-                
-                <a
+                  <Linkedin className="w-6 h-6" />
+                </motion.a>
+                <motion.a
                   href={`mailto:${personalInfo.email}`}
-                  className="flex items-center gap-3 text-gray-300 hover:text-matrix-green font-mono text-sm transition-colors group"
+                  whileHover={{ scale: 1.2, rotate: 5 }}
+                  whileTap={{ scale: 0.9 }}
+                  className="text-gatsby-gold hover:text-gatsby-cream transition-colors duration-300"
                 >
-                  <Mail size={16} className="group-hover:animate-pulse" />
-                  <span>Email</span>
-                  <span className="text-matrix-green/50">→</span>
-                </a>
-                
+                  <Mail className="w-6 h-6" />
+                </motion.a>
+              </div>
+            </div>
+            
+            <div className="text-center">
+              <h4 className="text-lg font-serif text-gatsby-gold mb-4">Enlaces Rápidos</h4>
+              <nav className="space-y-2">
                 <a
-                  href="/carta-recomendacion.pdf"
-                  target="_blank"
-                  className="flex items-center gap-3 text-gray-300 hover:text-matrix-green font-mono text-sm transition-colors group"
+                  href="#inicio"
+                  className="block text-gatsby-cream/80 hover:text-gatsby-gold transition-colors duration-300"
                 >
-                  <Download size={16} className="group-hover:animate-pulse" />
-                  <span>Recomendación</span>
-                  <span className="text-matrix-green/50">→</span>
+                  Inicio
                 </a>
-              </div>
-            </motion.div>
-            
-            {/* Navigation */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.2 }}
-              className="space-y-4"
-            >
-              <div className="text-matrix-green font-mono mb-4">Navegación</div>
-              
-              <nav className="space-y-3">
-                {[
-                  { href: '#inicio', label: 'Inicio' },
-                  { href: '#sobre-mi', label: 'Sobre Mí' },
-                  { href: '#experiencia', label: 'Experiencia' },
-                  { href: '#habilidades', label: 'Habilidades' },
-                  { href: '#proyectos', label: 'Proyectos' },
-                  { href: '#contacto', label: 'Contacto' }
-                ].map((link) => (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    className="block text-gray-300 hover:text-matrix-green font-mono text-sm transition-colors"
-                  >
-                    <span className="text-matrix-green/50 mr-2">$</span>
-                    {link.label}
-                  </a>
-                ))}
+                <a
+                  href="#sobre-mi"
+                  className="block text-gatsby-cream/80 hover:text-gatsby-gold transition-colors duration-300"
+                >
+                  Sobre Mí
+                </a>
+                <a
+                  href="#experiencia"
+                  className="block text-gatsby-cream/80 hover:text-gatsby-gold transition-colors duration-300"
+                >
+                  Experiencia
+                </a>
+                <a
+                  href="#habilidades"
+                  className="block text-gatsby-cream/80 hover:text-gatsby-gold transition-colors duration-300"
+                >
+                  Habilidades
+                </a>
+                <a
+                  href="#proyectos"
+                  className="block text-gatsby-cream/80 hover:text-gatsby-gold transition-colors duration-300"
+                >
+                  Proyectos
+                </a>
+                <a
+                  href="#contacto"
+                  className="block text-gatsby-cream/80 hover:text-gatsby-gold transition-colors duration-300"
+                >
+                  Contacto
+                </a>
               </nav>
-            </motion.div>
+            </div>
             
-            {/* System Info */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.4 }}
-              className="space-y-4"
-            >
-              <div className="text-matrix-green font-mono mb-4">Sistema</div>
+            <div className="text-center md:text-right">
+              <h4 className="text-lg font-serif text-gatsby-gold mb-4">Recursos</h4>
+              <motion.a
+                href="/carta-recomendacion.pdf"
+                download
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="inline-flex items-center gap-2 px-6 py-3 bg-gatsby-gold/20 border border-gatsby-gold text-gatsby-gold rounded-lg hover:bg-gatsby-gold hover:text-gatsby-black transition-all duration-300 mb-4"
+              >
+                <Download className="w-4 h-4" />
+                Carta de Recomendación
+              </motion.a>
               
-              <div className="matrix-window">
-                <div className="p-3 space-y-2 font-mono text-xs">
-                  <div className="text-gray-400">
-                    <span className="text-matrix-green">STATUS:</span> ONLINE
-                  </div>
-                  <div className="text-gray-400">
-                    <span className="text-matrix-green">VERSION:</span> 2025.1.0
-                  </div>
-                  <div className="text-gray-400">
-                    <span className="text-matrix-green">UPTIME:</span> {new Date().getFullYear() - 2020} años
-                  </div>
-                  <div className="text-gray-400">
-                    <span className="text-matrix-green">LOCATION:</span> {personalInfo.location}
-                  </div>
-                  <div className="flex items-center gap-2 pt-2">
-                    <div className="w-2 h-2 bg-matrix-green rounded-full animate-pulse" />
-                    <span className="text-matrix-green">DISPONIBLE</span>
-                  </div>
-                </div>
+              <div className="text-gatsby-cream/60 text-sm">
+                <p className="mb-2">{personalInfo.location}</p>
+                <p>Disponible para nuevos proyectos</p>
               </div>
-            </motion.div>
-          </div>
+            </div>
+          </motion.div>
           
-          {/* Footer Bottom */}
           <motion.div
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.6 }}
-            className="border-t border-matrix-green/30 pt-8 mt-8 flex flex-col sm:flex-row justify-between items-center gap-4"
+            transition={{ duration: 0.8, delay: 0.4 }}
+            className="border-t border-gatsby-gold/30 pt-8 text-center"
           >
-            <div className="text-gray-400 font-mono text-sm">
-              © 2025 {personalInfo.name}. Todos los derechos reservados.
-            </div>
-            
-            <div className="flex items-center gap-4">
-              <div className="text-gray-400 font-mono text-xs">
-                Construido con React & Next.js
-              </div>
+            <div className="flex flex-col md:flex-row justify-between items-center gap-4">
+              <p className="text-gatsby-cream/60 text-sm">
+                © 2025 {personalInfo.name}. Todos los derechos reservados.
+              </p>
               
-              <button
-                onClick={scrollToTop}
-                className="flex items-center gap-2 px-3 py-2 border border-matrix-green/30 text-matrix-green hover:bg-matrix-green hover:text-black font-mono text-xs transition-all duration-300 rounded group"
-              >
-                <ArrowUp size={14} className="group-hover:animate-bounce" />
-                $ cd ~
-              </button>
+              <div className="flex items-center gap-2 text-gatsby-cream/60 text-sm">
+                <span>Hecho con</span>
+                <motion.div
+                  animate={{ scale: [1, 1.2, 1] }}
+                  transition={{ duration: 1.5, repeat: Infinity }}
+                >
+                  <Heart className="w-4 h-4 text-gatsby-gold fill-current" />
+                </motion.div>
+                <span>y React + Next.js</span>
+              </div>
             </div>
           </motion.div>
         </div>
-      </div>
-      
-      {/* Matrix rain effect overlay */}
-      <div className="absolute inset-0 pointer-events-none opacity-5">
-        <div className="cyber-grid" />
       </div>
     </footer>
   )

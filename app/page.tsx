@@ -1,272 +1,310 @@
 "use client"
 
 import { Header } from "@/components/sections/Header"
-import { BackgroundEffects } from "@/components/sections/BackgroundEffects"
 import { HeroSection } from "@/components/sections/HeroSection"
 import { AboutSection } from "@/components/sections/AboutSection"
 import { SkillsSection } from "@/components/sections/SkillsSection"
 import { FooterFixed } from "@/components/sections/FooterFixed"
+import { BackgroundEffects } from "@/components/sections/BackgroundEffects"
 import { motion } from "framer-motion"
 import { personalInfo } from "@/data/personal"
 import { skills } from "@/data/skills"
 import { projects } from "@/data/projects"
 import { experience } from "@/data/experience"
 import { useForm } from "@formspree/react"
-import { Terminal, Briefcase, FolderOpen, Mail, Github, Linkedin, Download } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
-
-const ExperienceSection = () => {
-  return (
-    <section id="experiencia" className="min-h-screen py-20 relative">
-      <div className="max-w-4xl mx-auto px-6">
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          className="terminal-panel mb-12"
-        >
-          <div className="flex items-center gap-3 mb-8">
-            <Briefcase className="text-matrix-green" size={28} />
-            <h2 className="text-3xl font-mono font-bold text-matrix-green glitch-text">$ cat experience.log</h2>
-          </div>
-          
-          <div className="space-y-8">
-            {experience.map((exp, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, x: -50 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.2 }}
-                className="border border-matrix-green/30 bg-black/50 p-6 rounded-lg backdrop-blur-sm hover:bg-matrix-dark/30 transition-all duration-300"
-              >
-                <div className="flex flex-col lg:flex-row lg:justify-between lg:items-start mb-4">
-                  <div>
-                    <h3 className="text-xl font-mono font-bold text-white mb-1">{exp.title}</h3>
-                    <p className="text-matrix-green font-mono text-lg">{exp.company}</p>
-                    <p className="text-gray-400 font-mono text-sm">{exp.location}</p>
-                  </div>
-                  <span className="text-matrix-green font-mono text-sm border border-matrix-green/30 px-3 py-1 rounded mt-2 lg:mt-0">
-                    {exp.period}
-                  </span>
-                </div>
-                
-                <ul className="space-y-2 mb-4">
-                  {exp.description.map((desc, i) => (
-                    <li key={i} className="text-gray-300 font-mono text-sm flex items-start">
-                      <span className="text-matrix-green mr-2">></span>
-                      {desc}
-                    </li>
-                  ))}
-                </ul>
-                
-                <div className="flex flex-wrap gap-2">
-                  {exp.tech.map((tech, i) => (
-                    <span key={i} className="px-2 py-1 bg-matrix-dark border border-matrix-green/30 text-matrix-green text-xs font-mono rounded">
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
-      </div>
-    </section>
-  )
-}
-
-const ProjectsSection = () => {
-  return (
-    <section id="proyectos" className="min-h-screen py-20 relative">
-      <div className="max-w-6xl mx-auto px-6">
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          className="terminal-panel mb-12"
-        >
-          <div className="flex items-center gap-3 mb-8">
-            <FolderOpen className="text-matrix-green" size={28} />
-            <h2 className="text-3xl font-mono font-bold text-matrix-green glitch-text">$ ls -la projects/</h2>
-          </div>
-          
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {projects.map((project, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="border border-matrix-green/30 bg-black/50 p-6 rounded-lg backdrop-blur-sm hover:bg-matrix-dark/30 transition-all duration-300 group"
-              >
-                <div className="flex justify-between items-start mb-4">
-                  <h3 className="text-xl font-mono font-bold text-white group-hover:text-matrix-green transition-colors">
-                    {project.title}
-                  </h3>
-                  <span className="text-matrix-green font-mono text-xs border border-matrix-green/30 px-2 py-1 rounded">
-                    {project.year}
-                  </span>
-                </div>
-                
-                <p className="text-gray-300 font-mono text-sm mb-4 leading-relaxed">
-                  {project.description}
-                </p>
-                
-                <div className="flex flex-wrap gap-2 mb-4">
-                  {project.tech.map((tech, i) => (
-                    <span key={i} className="px-2 py-1 bg-matrix-dark border border-matrix-green/30 text-matrix-green text-xs font-mono rounded">
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-                
-                <div className="flex justify-between items-center">
-                  <span className="text-gray-400 font-mono text-sm">{project.company}</span>
-                  {project.github && (
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-matrix-green hover:text-white transition-colors"
-                    >
-                      <Github size={18} />
-                    </a>
-                  )}
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
-      </div>
-    </section>
-  )
-}
-
-const ContactSection = () => {
-  const [state, handleSubmit] = useForm(process.env.NEXT_PUBLIC_FORMSPREE_FORM_ID || "xldndvle")
-  
-  if (state.succeeded) {
-    return (
-      <section id="contacto" className="min-h-screen py-20 relative flex items-center">
-        <div className="max-w-2xl mx-auto px-6 text-center">
-          <div className="terminal-panel">
-            <div className="text-matrix-green font-mono text-lg mb-4">$ message_sent.success</div>
-            <p className="text-white font-mono">Mensaje enviado correctamente. Te responderé pronto.</p>
-          </div>
-        </div>
-      </section>
-    )
-  }
-  
-  return (
-    <section id="contacto" className="min-h-screen py-20 relative">
-      <div className="max-w-2xl mx-auto px-6">
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          className="terminal-panel"
-        >
-          <div className="flex items-center gap-3 mb-8">
-            <Mail className="text-matrix-green" size={28} />
-            <h2 className="text-3xl font-mono font-bold text-matrix-green glitch-text">$ vim contact.txt</h2>
-          </div>
-          
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <div>
-              <label className="block text-matrix-green font-mono text-sm mb-2">nombre:</label>
-              <Input
-                name="name"
-                type="text"
-                required
-                className="matrix-input"
-                placeholder="Tu nombre"
-              />
-            </div>
-            
-            <div>
-              <label className="block text-matrix-green font-mono text-sm mb-2">email:</label>
-              <Input
-                name="email"
-                type="email"
-                required
-                className="matrix-input"
-                placeholder="tu@email.com"
-              />
-            </div>
-            
-            <div>
-              <label className="block text-matrix-green font-mono text-sm mb-2">mensaje:</label>
-              <Textarea
-                name="message"
-                required
-                rows={5}
-                className="matrix-input"
-                placeholder="Escribe tu mensaje aquí..."
-              />
-            </div>
-            
-            <Button
-              type="submit"
-              disabled={state.submitting}
-              className="matrix-button w-full"
-            >
-              {state.submitting ? "$ enviando..." : "$ enviar mensaje"}
-            </Button>
-          </form>
-          
-          <div className="mt-12 pt-8 border-t border-matrix-green/30">
-            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-              <a
-                href={personalInfo.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 text-matrix-green hover:text-white font-mono transition-colors"
-              >
-                <Github size={20} />
-                GitHub
-              </a>
-              <a
-                href={personalInfo.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 text-matrix-green hover:text-white font-mono transition-colors"
-              >
-                <Linkedin size={20} />
-                LinkedIn
-              </a>
-              <a
-                href="/carta-recomendacion.pdf"
-                target="_blank"
-                className="flex items-center gap-2 text-matrix-green hover:text-white font-mono transition-colors"
-              >
-                <Download size={20} />
-                Recomendación
-              </a>
-            </div>
-          </div>
-        </motion.div>
-      </div>
-    </section>
-  )
-}
+import { Star, GitBranch, ExternalLink, Calendar, MapPin, Building, Download } from "lucide-react"
 
 export default function Portfolio() {
+  const [state, handleSubmit] = useForm(process.env.NEXT_PUBLIC_FORMSPREE_FORM_ID || "xldndvle")
+
   return (
-    <main className="min-h-screen bg-black text-white overflow-x-hidden">
+    <div className="min-h-screen bg-gatsby-black text-gatsby-cream relative overflow-x-hidden">
       <BackgroundEffects />
       <Header />
-      <HeroSection />
-      <AboutSection />
-      <ExperienceSection />
-      <SkillsSection />
-      <ProjectsSection />
-      <ContactSection />
+      
+      <main className="relative">
+        <HeroSection />
+        <AboutSection />
+        
+        {/* Experience Section */}
+        <section id="experiencia" className="py-32 relative">
+          <div className="container mx-auto px-6">
+            <motion.div
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8 }}
+              className="text-center mb-20"
+            >
+              <div className="art-deco-border inline-block px-8 py-4 mb-6">
+                <h2 className="text-4xl md:text-5xl font-serif text-gatsby-gold">
+                  Experiencia Profesional
+                </h2>
+              </div>
+              <div className="gold-divider mx-auto"></div>
+            </motion.div>
+
+            <div className="max-w-4xl mx-auto">
+              {experience.map((exp, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.8, delay: index * 0.2 }}
+                  className={`mb-16 ${index % 2 === 0 ? 'md:mr-8' : 'md:ml-8'}`}
+                >
+                  <div className="gatsby-experience-card p-8">
+                    <div className="flex flex-col md:flex-row justify-between items-start mb-6">
+                      <div>
+                        <h3 className="text-2xl font-serif text-gatsby-gold mb-2">{exp.title}</h3>
+                        <div className="flex items-center gap-4 text-gatsby-cream/80 mb-2">
+                          <div className="flex items-center gap-1">
+                            <Building className="w-4 h-4" />
+                            <span>{exp.company}</span>
+                          </div>
+                          <div className="flex items-center gap-1">
+                            <MapPin className="w-4 h-4" />
+                            <span>{exp.location}</span>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-1 text-gatsby-gold bg-gatsby-navy/30 px-3 py-1 rounded-full">
+                        <Calendar className="w-4 h-4" />
+                        <span>{exp.period}</span>
+                      </div>
+                    </div>
+                    
+                    <ul className="space-y-3 mb-6">
+                      {exp.description.map((desc, descIndex) => (
+                        <li key={descIndex} className="flex items-start gap-3 text-gatsby-cream/90">
+                          <span className="w-2 h-2 bg-gatsby-gold rounded-full mt-2 flex-shrink-0"></span>
+                          <span>{desc}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    
+                    <div className="flex flex-wrap gap-2">
+                      {exp.tech.map((tech, techIndex) => (
+                        <span
+                          key={techIndex}
+                          className="px-3 py-1 bg-gatsby-gold/20 text-gatsby-gold rounded-full text-sm gatsby-tech-tag"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <SkillsSection />
+        
+        {/* Projects Section */}
+        <section id="proyectos" className="py-32 relative">
+          <div className="container mx-auto px-6">
+            <motion.div
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8 }}
+              className="text-center mb-20"
+            >
+              <div className="art-deco-border inline-block px-8 py-4 mb-6">
+                <h2 className="text-4xl md:text-5xl font-serif text-gatsby-gold">
+                  Proyectos Destacados
+                </h2>
+              </div>
+              <div className="gold-divider mx-auto"></div>
+            </motion.div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
+              {projects.map((project, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 50 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.8, delay: index * 0.1 }}
+                  className="gatsby-project-card p-8 group"
+                >
+                  <div className="flex justify-between items-start mb-6">
+                    <h3 className="text-2xl font-serif text-gatsby-gold mb-2 group-hover:scale-105 transition-transform duration-300">
+                      {project.title}
+                    </h3>
+                    <div className="flex items-center gap-2">
+                      {project.stars && (
+                        <div className="flex items-center gap-1 text-gatsby-gold">
+                          <Star className="w-4 h-4 fill-current" />
+                          <span className="text-sm">{project.stars}</span>
+                        </div>
+                      )}
+                      {project.github && (
+                        <a
+                          href={project.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-gatsby-gold hover:text-gatsby-cream transition-colors duration-300"
+                        >
+                          <GitBranch className="w-5 h-5" />
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                  
+                  <p className="text-gatsby-cream/80 mb-6 leading-relaxed">
+                    {project.description}
+                  </p>
+                  
+                  <div className="flex flex-wrap gap-2 mb-6">
+                    {project.tech.map((tech, techIndex) => (
+                      <span
+                        key={techIndex}
+                        className="px-3 py-1 bg-gatsby-gold/20 text-gatsby-gold rounded-full text-sm gatsby-tech-tag"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                  
+                  <div className="flex justify-between items-center pt-4 border-t border-gatsby-gold/20">
+                    <div className="text-gatsby-cream/60">
+                      <span className="text-sm">{project.company} • {project.year}</span>
+                    </div>
+                    {project.github && (
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-2 text-gatsby-gold hover:text-gatsby-cream transition-colors duration-300"
+                      >
+                        <span className="text-sm">Ver código</span>
+                        <ExternalLink className="w-4 h-4" />
+                      </a>
+                    )}
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+        
+        {/* Contact Section */}
+        <section id="contacto" className="py-32 relative">
+          <div className="container mx-auto px-6">
+            <motion.div
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8 }}
+              className="text-center mb-20"
+            >
+              <div className="art-deco-border inline-block px-8 py-4 mb-6">
+                <h2 className="text-4xl md:text-5xl font-serif text-gatsby-gold">
+                  Contacto
+                </h2>
+              </div>
+              <div className="gold-divider mx-auto"></div>
+            </motion.div>
+
+            <div className="max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12">
+              <motion.div
+                initial={{ opacity: 0, x: -50 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.8 }}
+                className="space-y-8"
+              >
+                <div className="gatsby-contact-info p-8">
+                  <h3 className="text-2xl font-serif text-gatsby-gold mb-6">Información de contacto</h3>
+                  <div className="space-y-4">
+                    <p className="text-gatsby-cream/80">
+                      <strong className="text-gatsby-gold">Email:</strong> {personalInfo.email}
+                    </p>
+                    <p className="text-gatsby-cream/80">
+                      <strong className="text-gatsby-gold">Ubicación:</strong> {personalInfo.location}
+                    </p>
+                    <p className="text-gatsby-cream/80">
+                      <strong className="text-gatsby-gold">Idiomas:</strong> {personalInfo.languages.join(", ")}
+                    </p>
+                  </div>
+                  
+                  <div className="mt-8">
+                    <a
+                      href="/carta-recomendacion.pdf"
+                      download
+                      className="inline-flex items-center gap-2 px-6 py-3 bg-gatsby-gold text-gatsby-black rounded-lg hover:bg-gatsby-gold/80 transition-colors duration-300"
+                    >
+                      <Download className="w-5 h-5" />
+                      Descargar Carta de Recomendación
+                    </a>
+                  </div>
+                </div>
+              </motion.div>
+              
+              <motion.div
+                initial={{ opacity: 0, x: 50 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.8 }}
+              >
+                <form onSubmit={handleSubmit} className="gatsby-contact-form p-8 space-y-6">
+                  <h3 className="text-2xl font-serif text-gatsby-gold mb-6">Envíame un mensaje</h3>
+                  
+                  {state.succeeded ? (
+                    <div className="text-center py-8">
+                      <div className="art-deco-border inline-block px-6 py-4">
+                        <p className="text-gatsby-gold text-lg font-serif">¡Mensaje enviado con éxito!</p>
+                        <p className="text-gatsby-cream/80 mt-2">Te responderé pronto.</p>
+                      </div>
+                    </div>
+                  ) : (
+                    <>
+                      <div>
+                        <Input
+                          name="name"
+                          placeholder="Tu nombre"
+                          required
+                          className="gatsby-input"
+                          disabled={state.submitting}
+                        />
+                      </div>
+                      <div>
+                        <Input
+                          type="email"
+                          name="email"
+                          placeholder="Tu email"
+                          required
+                          className="gatsby-input"
+                          disabled={state.submitting}
+                        />
+                      </div>
+                      <div>
+                        <Textarea
+                          name="message"
+                          placeholder="Tu mensaje"
+                          rows={5}
+                          required
+                          className="gatsby-input resize-none"
+                          disabled={state.submitting}
+                        />
+                      </div>
+                      <Button
+                        type="submit"
+                        disabled={state.submitting}
+                        className="w-full bg-gatsby-gold text-gatsby-black hover:bg-gatsby-gold/80 transition-colors duration-300 font-serif text-lg py-3"
+                      >
+                        {state.submitting ? "Enviando..." : "Enviar Mensaje"}
+                      </Button>
+                    </>
+                  )}
+                </form>
+              </motion.div>
+            </div>
+          </div>
+        </section>
+      </main>
+      
       <FooterFixed />
-    </main>
+    </div>
   )
 }

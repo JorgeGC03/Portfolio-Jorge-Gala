@@ -2,145 +2,222 @@
 
 import { useState, useEffect } from "react"
 import { motion, AnimatePresence } from "framer-motion"
-import { Terminal, Menu, X } from "lucide-react"
-
-const navItems = [
-  { name: "inicio", href: "#inicio" },
-  { name: "sobre-mi", href: "#sobre-mi" },
-  { name: "experiencia", href: "#experiencia" },
-  { name: "habilidades", href: "#habilidades" },
-  { name: "proyectos", href: "#proyectos" },
-  { name: "contacto", href: "#contacto" },
-]
+import { Menu, X, Github, Linkedin, Mail } from "lucide-react"
+import { personalInfo } from "@/data/personal"
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
-  const [activeSection, setActiveSection] = useState("inicio")
   const [scrolled, setScrolled] = useState(false)
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 50)
-      
-      const sections = navItems.map(item => item.name)
-      const current = sections.find(section => {
-        const element = document.getElementById(section)
-        if (element) {
-          const rect = element.getBoundingClientRect()
-          return rect.top <= 100 && rect.bottom >= 100
-        }
-        return false
-      })
-      
-      if (current) {
-        setActiveSection(current)
-      }
+      setScrolled(window.scrollY > 100)
     }
-
     window.addEventListener("scroll", handleScroll)
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
-  const handleNavClick = (href: string) => {
-    setIsMenuOpen(false)
-    const element = document.querySelector(href)
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" })
-    }
-  }
+  const navItems = [
+    { href: "#inicio", label: "Inicio" },
+    { href: "#sobre-mi", label: "Sobre Mí" },
+    { href: "#experiencia", label: "Experiencia" },
+    { href: "#habilidades", label: "Habilidades" },
+    { href: "#proyectos", label: "Proyectos" },
+    { href: "#contacto", label: "Contacto" },
+  ]
 
   return (
     <motion.header
       initial={{ y: -100, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? "bg-black/90 backdrop-blur-md border-b border-matrix-green/30" : "bg-transparent"
+      transition={{ duration: 0.8, ease: "easeOut" }}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+        scrolled 
+          ? "bg-gatsby-black/95 backdrop-blur-md border-b-2 border-gatsby-gold/30" 
+          : "bg-transparent"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
+      <nav className="container mx-auto px-6 py-4">
+        <div className="flex items-center justify-between">
           {/* Logo */}
-          <motion.div
+          <motion.div 
+            className="art-deco-border px-4 py-2"
             whileHover={{ scale: 1.05 }}
-            className="flex items-center gap-2 cursor-pointer"
-            onClick={() => handleNavClick("#inicio")}
+            transition={{ type: "spring", stiffness: 300 }}
           >
-            <Terminal className="text-matrix-green" size={24} />
-            <span className="text-white font-mono font-bold text-lg">
-              <span className="text-matrix-green">$</span> jorge.dev
-            </span>
+            <a 
+              href="#inicio" 
+              className="text-2xl font-serif font-bold text-gatsby-gold relative"
+            >
+              JG
+              <motion.div
+                className="absolute -inset-2 bg-gatsby-gold/20 rounded blur"
+                initial={{ opacity: 0 }}
+                whileHover={{ opacity: 1 }}
+                transition={{ duration: 0.3 }}
+              />
+            </a>
           </motion.div>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-8">
-            {navItems.map((item) => (
-              <motion.button
-                key={item.name}
-                onClick={() => handleNavClick(item.href)}
-                className={`font-mono text-sm transition-all duration-300 relative ${
-                  activeSection === item.name
-                    ? "text-matrix-green"
-                    : "text-white hover:text-matrix-green"
-                }`}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
+          <div className="hidden lg:flex items-center space-x-8">
+            {navItems.map((item, index) => (
+              <motion.a
+                key={item.href}
+                href={item.href}
+                className="relative text-gatsby-cream hover:text-gatsby-gold transition-colors duration-300 font-medium group"
+                initial={{ opacity: 0, y: -20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.1 + 0.5, duration: 0.5 }}
+                whileHover={{ scale: 1.1 }}
               >
-                <span className="text-matrix-green mr-1">$</span>
-                {item.name.replace("-", "_")}
-                {activeSection === item.name && (
-                  <motion.div
-                    layoutId="activeSection"
-                    className="absolute -bottom-1 left-0 right-0 h-px bg-matrix-green"
-                    initial={false}
-                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                {item.label}
+                <motion.div
+                  className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gatsby-gold"
+                  whileHover={{ width: "100%" }}
+                  transition={{ duration: 0.3 }}
+                />
+                {/* Art Deco accent */}
+                <div className="absolute -top-2 -bottom-2 -left-2 -right-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <div className="w-full h-full border border-gatsby-gold/30" 
+                       style={{
+                         clipPath: 'polygon(10px 0%, 100% 0%, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0% 100%, 0% 10px)'
+                       }}
                   />
-                )}
-              </motion.button>
+                </div>
+              </motion.a>
             ))}
-          </nav>
+            
+            {/* Social Links */}
+            <div className="flex items-center space-x-4 ml-8 pl-8 border-l border-gatsby-gold/30">
+              <motion.a
+                href={personalInfo.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-gatsby-cream hover:text-gatsby-gold transition-colors duration-300"
+                whileHover={{ scale: 1.2, rotate: 5 }}
+                whileTap={{ scale: 0.9 }}
+              >
+                <Github className="w-5 h-5" />
+              </motion.a>
+              <motion.a
+                href={personalInfo.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-gatsby-cream hover:text-gatsby-gold transition-colors duration-300"
+                whileHover={{ scale: 1.2, rotate: -5 }}
+                whileTap={{ scale: 0.9 }}
+              >
+                <Linkedin className="w-5 h-5" />
+              </motion.a>
+              <motion.a
+                href={`mailto:${personalInfo.email}`}
+                className="text-gatsby-cream hover:text-gatsby-gold transition-colors duration-300"
+                whileHover={{ scale: 1.2, rotate: 5 }}
+                whileTap={{ scale: 0.9 }}
+              >
+                <Mail className="w-5 h-5" />
+              </motion.a>
+            </div>
+          </div>
 
           {/* Mobile Menu Button */}
           <motion.button
-            whileTap={{ scale: 0.9 }}
+            className="lg:hidden text-gatsby-cream hover:text-gatsby-gold transition-colors duration-300"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="md:hidden text-matrix-green p-2"
+            whileTap={{ scale: 0.9 }}
+            whileHover={{ scale: 1.1 }}
           >
-            {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            <AnimatePresence mode="wait">
+              {isMenuOpen ? (
+                <motion.div
+                  key="close"
+                  initial={{ rotate: 0, opacity: 0 }}
+                  animate={{ rotate: 90, opacity: 1 }}
+                  exit={{ rotate: 0, opacity: 0 }}
+                  transition={{ duration: 0.3 }}
+                >
+                  <X className="w-6 h-6" />
+                </motion.div>
+              ) : (
+                <motion.div
+                  key="menu"
+                  initial={{ rotate: 90, opacity: 0 }}
+                  animate={{ rotate: 0, opacity: 1 }}
+                  exit={{ rotate: 90, opacity: 0 }}
+                  transition={{ duration: 0.3 }}
+                >
+                  <Menu className="w-6 h-6" />
+                </motion.div>
+              )}
+            </AnimatePresence>
           </motion.button>
         </div>
-      </div>
 
-      {/* Mobile Navigation */}
-      <AnimatePresence>
-        {isMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-black/95 backdrop-blur-md border-b border-matrix-green/30"
-          >
-            <div className="px-4 py-4 space-y-3">
-              {navItems.map((item, index) => (
-                <motion.button
-                  key={item.name}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: index * 0.1 }}
-                  onClick={() => handleNavClick(item.href)}
-                  className={`block w-full text-left font-mono text-sm py-2 px-4 rounded transition-all ${
-                    activeSection === item.name
-                      ? "text-matrix-green bg-matrix-dark/30"
-                      : "text-white hover:text-matrix-green hover:bg-matrix-dark/20"
-                  }`}
-                >
-                  <span className="text-matrix-green mr-2">$</span>
-                  {item.name.replace("-", "_")}
-                </motion.button>
-              ))}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+        {/* Mobile Menu */}
+        <AnimatePresence>
+          {isMenuOpen && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.4, ease: "easeInOut" }}
+              className="lg:hidden overflow-hidden mt-6"
+            >
+              <div className="bg-gatsby-navy/90 backdrop-blur-md rounded-lg border-2 border-gatsby-gold/30 p-6">
+                <div className="space-y-4">
+                  {navItems.map((item, index) => (
+                    <motion.a
+                      key={item.href}
+                      href={item.href}
+                      className="block text-gatsby-cream hover:text-gatsby-gold transition-colors duration-300 font-medium py-2 px-4 rounded relative group"
+                      initial={{ x: -50, opacity: 0 }}
+                      animate={{ x: 0, opacity: 1 }}
+                      transition={{ delay: index * 0.1, duration: 0.3 }}
+                      onClick={() => setIsMenuOpen(false)}
+                      whileHover={{ x: 10 }}
+                    >
+                      <div className="absolute left-0 top-1/2 w-2 h-2 bg-gatsby-gold transform -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                      {item.label}
+                    </motion.a>
+                  ))}
+                  
+                  {/* Mobile Social Links */}
+                  <motion.div 
+                    className="flex justify-center space-x-6 pt-6 border-t border-gatsby-gold/30"
+                    initial={{ y: 20, opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    transition={{ delay: 0.6, duration: 0.3 }}
+                  >
+                    <a
+                      href={personalInfo.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-gatsby-cream hover:text-gatsby-gold transition-colors duration-300 p-2"
+                    >
+                      <Github className="w-6 h-6" />
+                    </a>
+                    <a
+                      href={personalInfo.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-gatsby-cream hover:text-gatsby-gold transition-colors duration-300 p-2"
+                    >
+                      <Linkedin className="w-6 h-6" />
+                    </a>
+                    <a
+                      href={`mailto:${personalInfo.email}`}
+                      className="text-gatsby-cream hover:text-gatsby-gold transition-colors duration-300 p-2"
+                    >
+                      <Mail className="w-6 h-6" />
+                    </a>
+                  </motion.div>
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </nav>
     </motion.header>
   )
 }

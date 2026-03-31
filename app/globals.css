@@ -3,152 +3,310 @@
 @tailwind utilities;
 
 :root {
-  --matrix-green: #00ff41;
-  --matrix-dark: #003b00;
+  --gatsby-black: #1a1a2e;
+  --gatsby-gold: #d4af37;
+  --gatsby-cream: #f5f0dc;
+  --gatsby-navy: #16213e;
 }
 
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
-}
-
-html {
-  scroll-behavior: smooth;
-}
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;400;500;600;700;800;900&family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');
 
 body {
-  font-family: 'Courier New', monospace;
-  background: #000;
-  color: #fff;
-  overflow-x: hidden;
+  font-family: 'Inter', sans-serif;
+  background: var(--gatsby-black);
+  color: var(--gatsby-cream);
 }
 
-.matrix-green {
-  color: var(--matrix-green);
+.font-serif {
+  font-family: 'Playfair Display', serif;
 }
 
-.matrix-dark {
-  background-color: var(--matrix-dark);
+/* Custom Color Classes */
+.bg-gatsby-black { background-color: var(--gatsby-black); }
+.bg-gatsby-gold { background-color: var(--gatsby-gold); }
+.bg-gatsby-cream { background-color: var(--gatsby-cream); }
+.bg-gatsby-navy { background-color: var(--gatsby-navy); }
+.text-gatsby-black { color: var(--gatsby-black); }
+.text-gatsby-gold { color: var(--gatsby-gold); }
+.text-gatsby-cream { color: var(--gatsby-cream); }
+.text-gatsby-navy { color: var(--gatsby-navy); }
+
+/* Art Deco Elements */
+.art-deco-border {
+  position: relative;
+  background: linear-gradient(45deg, transparent 25%, var(--gatsby-gold) 25%, var(--gatsby-gold) 50%, transparent 50%, transparent 75%, var(--gatsby-gold) 75%);
+  background-size: 4px 4px;
+  padding: 2px;
 }
 
-/* Terminal Panel */
-.terminal-panel {
-  background: rgba(0, 0, 0, 0.8);
-  border: 1px solid rgba(0, 255, 65, 0.3);
+.art-deco-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gatsby-black);
+  z-index: -1;
+}
+
+.gold-divider {
+  width: 200px;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, var(--gatsby-gold), transparent);
+  position: relative;
+}
+
+.gold-divider::before,
+.gold-divider::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  background: var(--gatsby-gold);
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+
+.gold-divider::before {
+  left: -30px;
+}
+
+.gold-divider::after {
+  right: -30px;
+}
+
+/* Sunburst Pattern */
+.sunburst-bg {
+  background-image: conic-gradient(from 0deg at 50% 50%, 
+    var(--gatsby-gold) 0deg, 
+    transparent 15deg, 
+    transparent 165deg, 
+    var(--gatsby-gold) 180deg, 
+    transparent 195deg, 
+    transparent 345deg, 
+    var(--gatsby-gold) 360deg);
+  opacity: 0.1;
+}
+
+/* Geometric Patterns */
+.gatsby-pattern {
+  background-image: 
+    linear-gradient(45deg, var(--gatsby-gold) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--gatsby-gold) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--gatsby-gold) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--gatsby-gold) 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+  opacity: 0.05;
+}
+
+/* Card Styles */
+.gatsby-card {
+  background: linear-gradient(135deg, var(--gatsby-navy) 0%, rgba(26, 26, 46, 0.8) 100%);
+  border: 2px solid var(--gatsby-gold);
+  border-radius: 0;
+  position: relative;
   backdrop-filter: blur(10px);
-  padding: 2rem;
-  border-radius: 8px;
+  box-shadow: 0 20px 40px rgba(212, 175, 55, 0.1);
+}
+
+.gatsby-card::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, var(--gatsby-gold), transparent, var(--gatsby-gold));
+  border-radius: inherit;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.gatsby-card:hover::before {
+  opacity: 0.3;
+}
+
+.gatsby-hero-card {
+  background: linear-gradient(135deg, rgba(22, 33, 62, 0.9) 0%, rgba(26, 26, 46, 0.7) 100%);
+  border: 3px solid var(--gatsby-gold);
+  backdrop-filter: blur(15px);
   position: relative;
   overflow: hidden;
 }
 
-.terminal-panel::before {
+.gatsby-hero-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.2), transparent);
+  transition: left 0.8s ease;
+}
+
+.gatsby-hero-card:hover::before {
+  left: 100%;
+}
+
+.gatsby-skill-card {
+  background: linear-gradient(135deg, var(--gatsby-navy) 0%, rgba(26, 26, 46, 0.9) 100%);
+  border: 1px solid var(--gatsby-gold);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.gatsby-skill-card::before {
   content: '';
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--matrix-green), transparent);
-  animation: scan-line 2s linear infinite;
-}
-
-/* Glitch Text Animation */
-.glitch-text {
-  position: relative;
-  animation: glitch 2s infinite;
-}
-
-.glitch-text::before,
-.glitch-text::after {
-  content: attr(data-text);
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.glitch-text::before {
-  animation: glitch-1 0.5s infinite;
-  color: #ff0040;
+  bottom: 0;
+  background: linear-gradient(45deg, var(--gatsby-gold), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
   z-index: -1;
 }
 
-.glitch-text::after {
-  animation: glitch-2 0.5s infinite;
-  color: #00ffff;
-  z-index: -2;
+.gatsby-skill-card:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 15px 30px rgba(212, 175, 55, 0.3);
 }
 
-/* Matrix Rain Characters */
-.matrix-char {
+.gatsby-skill-card:hover::before {
+  opacity: 0.1;
+}
+
+.gatsby-experience-card {
+  background: linear-gradient(135deg, var(--gatsby-navy) 0%, rgba(26, 26, 46, 0.8) 100%);
+  border: 2px solid var(--gatsby-gold);
+  clip-path: polygon(20px 0%, 100% 0%, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0% 100%, 0% 20px);
+  position: relative;
+  transition: transform 0.3s ease;
+}
+
+.gatsby-experience-card:hover {
+  transform: translateY(-10px);
+}
+
+.gatsby-project-card {
+  background: linear-gradient(135deg, var(--gatsby-navy) 0%, rgba(26, 26, 46, 0.8) 100%);
+  border: 2px solid var(--gatsby-gold);
+  clip-path: polygon(0% 0%, calc(100% - 30px) 0%, 100% 30px, 100% 100%, 30px 100%, 0% calc(100% - 30px));
+  position: relative;
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.gatsby-project-card::before {
+  content: '';
   position: absolute;
-  font-family: 'Courier New', monospace;
-  color: var(--matrix-green);
-  font-size: 14px;
-  line-height: 14px;
-  opacity: 0.8;
-  animation: matrix-fall linear infinite;
-  pointer-events: none;
-  user-select: none;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(from 0deg at 50% 50%, transparent, var(--gatsby-gold), transparent);
+  opacity: 0;
+  transition: all 0.5s ease;
+  animation: rotate 20s linear infinite;
 }
 
-.matrix-char.bright {
-  color: #fff;
-  opacity: 1;
-  text-shadow: 0 0 5px var(--matrix-green);
+.gatsby-project-card:hover::before {
+  opacity: 0.1;
 }
 
-.matrix-char.dim {
-  opacity: 0.3;
+.gatsby-project-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 25px 50px rgba(212, 175, 55, 0.2);
 }
 
-/* Matrix Input Styles */
-.matrix-input {
-  background: rgba(0, 0, 0, 0.7) !important;
-  border: 1px solid rgba(0, 255, 65, 0.3) !important;
-  color: var(--matrix-green) !important;
-  font-family: 'Courier New', monospace !important;
-  padding: 12px !important;
-  border-radius: 4px !important;
+.gatsby-contact-info,
+.gatsby-contact-form {
+  background: linear-gradient(135deg, var(--gatsby-navy) 0%, rgba(26, 26, 46, 0.8) 100%);
+  border: 2px solid var(--gatsby-gold);
+  clip-path: polygon(30px 0%, 100% 0%, 100% calc(100% - 30px), calc(100% - 30px) 100%, 0% 100%, 0% 30px);
+}
+
+/* Tech Tags */
+.gatsby-tech-tag {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.gatsby-tech-tag::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, var(--gatsby-gold), transparent);
+  transition: left 0.3s ease;
+}
+
+.gatsby-tech-tag:hover::before {
+  left: 100%;
+}
+
+/* Input Styles */
+.gatsby-input {
+  background: rgba(26, 26, 46, 0.5) !important;
+  border: 1px solid var(--gatsby-gold) !important;
+  color: var(--gatsby-cream) !important;
   transition: all 0.3s ease !important;
 }
 
-.matrix-input:focus {
-  border-color: var(--matrix-green) !important;
-  box-shadow: 0 0 10px rgba(0, 255, 65, 0.3) !important;
-  outline: none !important;
+.gatsby-input:focus {
+  border-color: var(--gatsby-gold) !important;
+  box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2) !important;
+  background: rgba(22, 33, 62, 0.7) !important;
 }
 
-.matrix-input::placeholder {
-  color: rgba(0, 255, 65, 0.5) !important;
+.gatsby-input::placeholder {
+  color: rgba(245, 240, 220, 0.5) !important;
 }
 
-/* Matrix Button */
-.matrix-button {
-  background: rgba(0, 0, 0, 0.8) !important;
-  border: 1px solid var(--matrix-green) !important;
-  color: var(--matrix-green) !important;
-  font-family: 'Courier New', monospace !important;
-  font-weight: bold !important;
-  padding: 12px 24px !important;
-  border-radius: 4px !important;
-  transition: all 0.3s ease !important;
-  text-transform: uppercase !important;
+/* Animations */
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
-.matrix-button:hover {
-  background: var(--matrix-green) !important;
-  color: #000 !important;
-  box-shadow: 0 0 20px rgba(0, 255, 65, 0.5) !important;
-  transform: translateY(-1px) !important;
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
 }
 
-.matrix-button:disabled {
-  opacity: 0.5 !important;
-  cursor: not-allowed !important;
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes goldPulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(212, 175, 55, 0.3); }
+  50% { box-shadow: 0 0 40px rgba(212, 175, 55, 0.6); }
+}
+
+.animate-shimmer {
+  animation: shimmer 2s ease-in-out infinite;
+}
+
+.animate-fadeInUp {
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.animate-goldPulse {
+  animation: goldPulse 2s ease-in-out infinite;
 }
 
 /* Scrollbar */
@@ -157,163 +315,40 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #000;
+  background: var(--gatsby-black);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--matrix-green);
+  background: var(--gatsby-gold);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #00cc33;
-}
-
-/* Animations */
-@keyframes matrix-fall {
-  0% {
-    transform: translateY(-100vh);
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(100vh);
-    opacity: 0;
-  }
-}
-
-@keyframes scan-line {
-  0% {
-    transform: translateX(-100%);
-  }
-  100% {
-    transform: translateX(100%);
-  }
-}
-
-@keyframes glitch {
-  0%, 100% {
-    transform: translate(0);
-  }
-  20% {
-    transform: translate(-1px, 1px);
-  }
-  40% {
-    transform: translate(-1px, -1px);
-  }
-  60% {
-    transform: translate(1px, 1px);
-  }
-  80% {
-    transform: translate(1px, -1px);
-  }
-}
-
-@keyframes glitch-1 {
-  0%, 100% {
-    transform: translate(0);
-  }
-  20% {
-    transform: translate(-2px, 2px);
-  }
-  40% {
-    transform: translate(-2px, -2px);
-  }
-  60% {
-    transform: translate(2px, 2px);
-  }
-  80% {
-    transform: translate(2px, -2px);
-  }
-}
-
-@keyframes glitch-2 {
-  0%, 100% {
-    transform: translate(0);
-  }
-  20% {
-    transform: translate(2px, -2px);
-  }
-  40% {
-    transform: translate(2px, 2px);
-  }
-  60% {
-    transform: translate(-2px, -2px);
-  }
-  80% {
-    transform: translate(-2px, 2px);
-  }
-}
-
-@keyframes typewriter {
-  from {
-    width: 0;
-  }
-  to {
-    width: 100%;
-  }
-}
-
-@keyframes blink {
-  50% {
-    border-color: transparent;
-  }
-}
-
-.typewriter {
-  overflow: hidden;
-  border-right: 2px solid var(--matrix-green);
-  white-space: nowrap;
-  animation: typewriter 3s steps(50) 1s forwards, blink 1s infinite;
-}
-
-/* Cyber Grid */
-.cyber-grid {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-image: 
-    linear-gradient(rgba(0, 255, 65, 0.1) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 255, 65, 0.1) 1px, transparent 1px);
-  background-size: 50px 50px;
-  opacity: 0.2;
-  pointer-events: none;
-}
-
-/* Matrix Terminal Window */
-.matrix-window {
-  background: rgba(0, 0, 0, 0.9);
-  border: 1px solid var(--matrix-green);
-  border-radius: 8px;
-  overflow: hidden;
-  box-shadow: 0 0 30px rgba(0, 255, 65, 0.3);
-}
-
-.matrix-window-header {
-  background: var(--matrix-dark);
-  padding: 8px 16px;
-  border-bottom: 1px solid var(--matrix-green);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.matrix-window-dot {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--matrix-green);
+  background: #b8941f;
 }
 
 /* Responsive */
 @media (max-width: 768px) {
-  .terminal-panel {
-    padding: 1rem;
+  .art-deco-border {
+    padding: 1px;
+    background-size: 2px 2px;
   }
   
-  .matrix-char {
-    font-size: 12px;
-    line-height: 12px;
+  .gold-divider {
+    width: 150px;
+    height: 3px;
+  }
+  
+  .gold-divider::before,
+  .gold-divider::after {
+    width: 15px;
+    height: 15px;
+  }
+  
+  .gatsby-project-card,
+  .gatsby-experience-card,
+  .gatsby-contact-info,
+  .gatsby-contact-form {
+    clip-path: none;
   }
 }

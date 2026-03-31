@@ -12,14 +12,28 @@
         "input": 11690,
         "output": 17516
       }
+    },
+    {
+      "date": "2026-03-31",
+      "archetypeId": "art-deco",
+      "designName": "Golden Age Portfolio",
+      "designDescription": "A luxurious Art Deco portfolio with geometric gold patterns, elegant animations, and Great Gatsby sophistication.",
+      "buildSuccess": true,
+      "retryNeeded": false,
+      "modelUsed": "claude-sonnet-4-20250514",
+      "tokensUsed": {
+        "input": 14029,
+        "output": 19550
+      }
     }
   ],
   "stats": {
-    "totalGenerations": 1,
-    "totalSuccesses": 1,
+    "totalGenerations": 2,
+    "totalSuccesses": 2,
     "totalFailures": 0,
     "archetypesUsed": [
-      "matrix-rain"
+      "matrix-rain",
+      "art-deco"
     ]
   }
 }

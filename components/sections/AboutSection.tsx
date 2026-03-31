@@ -2,142 +2,111 @@
 
 import { motion } from "framer-motion"
 import { personalInfo } from "@/data/personal"
-import { User, MapPin, Globe, Code, Download } from "lucide-react"
+import { MapPin, Globe } from "lucide-react"
 
 export function AboutSection() {
   return (
-    <section id="sobre-mi" className="min-h-screen py-20 relative">
-      <div className="cyber-grid" />
+    <section id="sobre-mi" className="py-32 relative">
+      <div className="absolute inset-0 gatsby-pattern opacity-5"></div>
       
-      <div className="max-w-6xl mx-auto px-6 relative z-10">
+      <div className="container mx-auto px-6 relative z-10">
         <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          className="terminal-panel"
+          initial={{ opacity: 0, y: 50 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          className="text-center mb-20"
         >
-          <div className="matrix-window-header mb-8">
-            <div className="matrix-window-dot" />
-            <div className="matrix-window-dot" />
-            <div className="matrix-window-dot" />
-            <span className="text-matrix-green font-mono text-sm ml-2">$ cat about.txt</span>
+          <div className="art-deco-border inline-block px-8 py-4 mb-6">
+            <h2 className="text-4xl md:text-5xl font-serif text-gatsby-gold">
+              Sobre Mí
+            </h2>
           </div>
-          
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            <motion.div
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.2 }}
-              className="lg:col-span-2 space-y-6"
-            >
-              <div className="flex items-center gap-3 mb-6">
-                <User className="text-matrix-green" size={28} />
-                <h2 className="text-3xl font-mono font-bold text-matrix-green glitch-text">Sobre Mí</h2>
-              </div>
-              
-              <div className="space-y-4 text-gray-300 font-mono leading-relaxed">
-                {personalInfo.longDescription.split('\n\n').map((paragraph, index) => (
-                  <motion.p
-                    key={index}
-                    initial={{ opacity: 0, x: -20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.1 * index }}
-                    className="text-sm lg:text-base"
-                  >
-                    <span className="text-matrix-green mr-2">></span>
-                    {paragraph}
-                  </motion.p>
-                ))}
-              </div>
-              
-              <motion.div
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.6 }}
-                className="pt-6 border-t border-matrix-green/30"
-              >
-                <div className="flex items-center gap-2 text-matrix-green font-mono mb-4">
-                  <Code size={20} />
-                  <span>Filosofía de Desarrollo:</span>
-                </div>
-                <p className="text-gray-300 font-mono text-sm italic">
-                  <span className="text-matrix-green">"</span>
-                  El código limpio no es solo funcional, es arte digital que trasciende el tiempo.
-                  <span className="text-matrix-green">"</span>
-                </p>
-              </motion.div>
-            </motion.div>
-            
-            <motion.div
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.4 }}
-              className="space-y-6"
-            >
-              <div className="matrix-window">
-                <div className="matrix-window-header">
-                  <div className="matrix-window-dot" />
-                  <div className="matrix-window-dot" />
-                  <div className="matrix-window-dot" />
-                  <span className="text-matrix-green font-mono text-sm ml-2">info.sys</span>
-                </div>
-                
-                <div className="p-4 space-y-4">
-                  <div className="flex items-center gap-3">
-                    <MapPin className="text-matrix-green" size={16} />
-                    <div>
-                      <div className="text-matrix-green font-mono text-xs">UBICACIÓN</div>
-                      <div className="text-white font-mono text-sm">{personalInfo.location}</div>
-                    </div>
-                  </div>
-                  
-                  <div className="border-t border-matrix-green/30 pt-4">
-                    <div className="flex items-center gap-3 mb-3">
-                      <Globe className="text-matrix-green" size={16} />
-                      <div className="text-matrix-green font-mono text-xs">IDIOMAS</div>
-                    </div>
-                    <div className="space-y-2">
-                      {personalInfo.languages.map((lang, index) => (
-                        <div key={index} className="flex justify-between items-center">
-                          <span className="text-white font-mono text-sm">{lang.name}</span>
-                          <span className="text-matrix-green font-mono text-xs border border-matrix-green/30 px-2 py-1 rounded">
-                            {lang.level}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                  
-                  <div className="border-t border-matrix-green/30 pt-4">
-                    <div className="text-matrix-green font-mono text-xs mb-2">DISPONIBILIDAD</div>
-                    <div className="flex items-center gap-2">
-                      <div className="w-2 h-2 bg-matrix-green rounded-full animate-pulse" />
-                      <span className="text-white font-mono text-sm">Activo</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              
-              <motion.div
-                whileHover={{ scale: 1.05 }}
-                className="w-full"
-              >
-                <a
-                  href="/carta-recomendacion.pdf"
-                  target="_blank"
-                  className="flex items-center justify-center gap-2 w-full py-3 border border-matrix-green text-matrix-green font-mono hover:bg-matrix-green hover:text-black transition-all duration-300 rounded group"
-                >
-                  <Download size={16} className="group-hover:animate-bounce" />
-                  $ descargar_recomendación
-                </a>
-              </motion.div>
-            </motion.div>
-          </div>
+          <div className="gold-divider mx-auto"></div>
         </motion.div>
+        
+        <div className="max-w-4xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="gatsby-card p-12 mb-12"
+          >
+            <p className="text-lg text-gatsby-cream/90 leading-relaxed text-center mb-8">
+              {personalInfo.longDescription}
+            </p>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-12">
+              <motion.div
+                initial={{ opacity: 0, x: -30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.6, delay: 0.4 }}
+                className="text-center md:text-left"
+              >
+                <div className="flex items-center justify-center md:justify-start gap-3 mb-4">
+                  <MapPin className="w-6 h-6 text-gatsby-gold" />
+                  <h3 className="text-xl font-serif text-gatsby-gold">Ubicación</h3>
+                </div>
+                <p className="text-gatsby-cream/80 text-lg">{personalInfo.location}</p>
+              </motion.div>
+              
+              <motion.div
+                initial={{ opacity: 0, x: 30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.6, delay: 0.6 }}
+                className="text-center md:text-left"
+              >
+                <div className="flex items-center justify-center md:justify-start gap-3 mb-4">
+                  <Globe className="w-6 h-6 text-gatsby-gold" />
+                  <h3 className="text-xl font-serif text-gatsby-gold">Idiomas</h3>
+                </div>
+                <div className="flex flex-wrap gap-2 justify-center md:justify-start">
+                  {personalInfo.languages.map((language, index) => (
+                    <motion.span
+                      key={index}
+                      initial={{ opacity: 0, scale: 0.8 }}
+                      whileInView={{ opacity: 1, scale: 1 }}
+                      transition={{ duration: 0.4, delay: 0.8 + index * 0.1 }}
+                      className="px-4 py-2 bg-gatsby-gold/20 text-gatsby-gold rounded-full font-medium gatsby-tech-tag"
+                    >
+                      {language}
+                    </motion.span>
+                  ))}
+                </div>
+              </motion.div>
+            </div>
+          </motion.div>
+          
+          <motion.div
+            initial={{ opacity: 0, y: 50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.4 }}
+            className="grid grid-cols-1 md:grid-cols-3 gap-8"
+          >
+            <div className="text-center gatsby-skill-card p-6">
+              <div className="w-16 h-16 bg-gatsby-gold/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                <div className="w-8 h-8 bg-gatsby-gold rounded-full"></div>
+              </div>
+              <h3 className="text-xl font-serif text-gatsby-gold mb-2">Innovación</h3>
+              <p className="text-gatsby-cream/80">Siempre buscando soluciones creativas y tecnologías emergentes</p>
+            </div>
+            
+            <div className="text-center gatsby-skill-card p-6">
+              <div className="w-16 h-16 bg-gatsby-gold/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                <div className="w-8 h-8 bg-gatsby-gold rounded-full"></div>
+              </div>
+              <h3 className="text-xl font-serif text-gatsby-gold mb-2">Colaboración</h3>
+              <p className="text-gatsby-cream/80">Trabajo efectivo en equipos multidisciplinarios y diversos</p>
+            </div>
+            
+            <div className="text-center gatsby-skill-card p-6">
+              <div className="w-16 h-16 bg-gatsby-gold/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                <div className="w-8 h-8 bg-gatsby-gold rounded-full"></div>
+              </div>
+              <h3 className="text-xl font-serif text-gatsby-gold mb-2">Calidad</h3>
+              <p className="text-gatsby-cream/80">Compromiso con la excelencia en cada línea de código</p>
+            </div>
+          </motion.div>
+        </div>
       </div>
     </section>
   )
