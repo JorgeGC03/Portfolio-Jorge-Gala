@@ -39,8 +39,8 @@ jobs:
 
       - name: Commit and push new design
         run: |
-          git config user.name "Portfolio AI Generator"
-          git config user.email "ai-generator@portfolio.bot"
+          git config user.name "JorgeGC03"
+          git config user.email "JorgeGC03@users.noreply.github.com"
 
           DESIGN_NAME=$(cat /tmp/design-name.txt 2>/dev/null || echo "new design")
           TODAY=$(date +%Y-%m-%d)
