@@ -191,9 +191,17 @@ ${globalsCss}
 ## NOW generate these 4 remaining section components:
 
 1. **components/sections/HeroSection.tsx** — Hero/landing section with profile image, name, title, description. MUST use \`<Image src="/JorgeGala.png" alt="Jorge Gala" width={...} height={...} />\` and import personalInfo from "@/data/personal".
-2. **components/sections/AboutSection.tsx** — About section with long description, location, languages. Import personalInfo from "@/data/personal".
+2. **components/sections/AboutSection.tsx** — About section showing personalInfo.longDescription, location, languages. Import personalInfo from "@/data/personal".
 3. **components/sections/SkillsSection.tsx** — Skills display. Import skills from "@/data/skills". Skills object has keys: frontend, backend, tools, soft. Each Skill has: name, icon (render as <skill.icon />), color, bgColor.
 4. **components/sections/FooterFixed.tsx** — Footer with links to GitHub (personalInfo.githubUrl), LinkedIn (personalInfo.linkedin), email (personalInfo.email), download link for "/carta-recomendacion.pdf", and copyright "© 2025 {personalInfo.name}".
+
+## CRITICAL DATA TYPE RULES — BUILD WILL FAIL IF YOU IGNORE THESE:
+- personalInfo.description is a STRING → render as: \`<p>{personalInfo.description}</p>\`
+- personalInfo.longDescription is a STRING → render as: \`<p>{personalInfo.longDescription}</p>\`
+- personalInfo.languages is a string[] → render as: \`{personalInfo.languages.map(lang => ...)}\`
+- experience[].description is a string[] → render as: \`{exp.description.map(item => ...)}\`
+- projects[].description is a STRING → render as: \`<p>{project.description}</p>\`
+- NEVER call .map() on a string. NEVER call .split() on personalInfo.longDescription or personalInfo.description.
 
 Each file MUST start with "use client" and use named exports matching what page.tsx imports.
 All must match the "${designName}" aesthetic perfectly.
@@ -207,6 +215,58 @@ Return JSON:
     "components/sections/FooterFixed.tsx": "complete file content"
   }
 }`;
+}
+
+/**
+ * Post-process generated files to fix common AI mistakes:
+ * - .map() called on string fields (longDescription, description on personalInfo/projects)
+ */
+function postProcessFiles(files: Record<string, string>): Record<string, string> {
+  const processed: Record<string, string> = {};
+  let fixCount = 0;
+
+  for (const [filePath, content] of Object.entries(files)) {
+    let fixed = content;
+
+    // Fix: personalInfo.longDescription.map(...) → just render the string
+    // Match patterns like: personalInfo.longDescription.map( or .split(
+    fixed = fixed.replace(
+      /personalInfo\.longDescription\.(?:map|split)\s*\([^)]*\)\.(?:map\s*\([^)]*(?:\([^)]*\)[^)]*)*\))?/g,
+      (match) => {
+        fixCount++;
+        console.log(`    [AutoFix] Replaced bad .map()/.split() on longDescription in ${filePath}`);
+        return "personalInfo.longDescription";
+      }
+    );
+
+    // Fix: personalInfo.description.map(...)
+    fixed = fixed.replace(
+      /personalInfo\.description\.(?:map|split)\s*\([^)]*\)\.(?:map\s*\([^)]*(?:\([^)]*\)[^)]*)*\))?/g,
+      (match) => {
+        fixCount++;
+        console.log(`    [AutoFix] Replaced bad .map()/.split() on description in ${filePath}`);
+        return "personalInfo.description";
+      }
+    );
+
+    // Fix: project.description.map(...) — project.description is a string
+    fixed = fixed.replace(
+      /project\.description\.(?:map|split)\s*\([^)]*\)/g,
+      (match) => {
+        fixCount++;
+        console.log(`    [AutoFix] Replaced bad .map()/.split() on project.description in ${filePath}`);
+        return "project.description";
+      }
+    );
+
+    processed[filePath] = fixed;
+  }
+
+  if (fixCount > 0) {
+    console.log(`    [AutoFix] Applied ${fixCount} automatic fixes`);
+  }
+
+  return processed;
 }
 
 function writeFiles(files: Record<string, string>): void {
@@ -325,8 +385,9 @@ async function main() {
 
   console.log(`\nTotal tokens: ${result.totalInput} in / ${result.totalOutput} out`);
 
-  // Write files and validate
-  console.log("\nWriting generated files...");
+  // Post-process, write files and validate
+  console.log("\nPost-processing and writing generated files...");
+  result.files = postProcessFiles(result.files);
   writeFiles(result.files);
 
   let buildResult = runBuild();
@@ -339,7 +400,8 @@ async function main() {
     try {
       const retryResult = await generateFull(client, archetype, recentDesigns, buildResult.output);
 
-      console.log("\nWriting retry files...");
+      console.log("\nPost-processing and writing retry files...");
+      retryResult.files = postProcessFiles(retryResult.files);
       writeFiles(retryResult.files);
 
       result = {
