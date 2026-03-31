@@ -5,7 +5,6 @@ import {
   Github,
   Linkedin,
   Mail,
-  Phone,
   Calendar,
   MapPin,
   GraduationCap,
@@ -301,16 +300,6 @@ export default function Portfolio() {
                       <p className="font-medium text-gray-200">Email</p>
                       <a href={`mailto:${personalInfo.email}`} className="text-red-400 hover:underline text-sm">
                         {personalInfo.email}
-                      </a>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-3 p-3 rounded-lg bg-green-500/10 border border-green-500/20">
-                    <Phone className="h-5 w-5 text-green-400" />
-                    <div>
-                      <p className="font-medium text-gray-200">Teléfono</p>
-                      <a href={`tel:${personalInfo.phone}`} className="text-green-400 hover:underline text-sm">
-                        {personalInfo.phone}
                       </a>
                     </div>
                   </div>

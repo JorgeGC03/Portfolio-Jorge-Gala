@@ -1,7 +1,7 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { Mail, ExternalLink } from "lucide-react"
+import { Mail } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import Image from "next/image"
 import { personalInfo } from "@/data/personal"
@@ -151,12 +151,6 @@ export function HeroSection() {
           >
             <Mail className="mr-2 h-5 w-5" />
             Contactar
-          </Button>
-          <Button asChild variant="outline" className="border-cyan-400 text-cyan-400 hover:bg-cyan-400/10 px-8 py-3 text-lg">
-            <a href="/cv-jorge-gala.pdf" target="_blank" rel="noopener noreferrer" download>
-              <ExternalLink className="mr-2 h-5 w-5" />
-              Ver CV
-            </a>
           </Button>
         </motion.div>
       </div>

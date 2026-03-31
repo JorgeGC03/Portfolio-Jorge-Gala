@@ -8,7 +8,7 @@ export const personalInfo: PersonalInfo = {
   location: "Valencia, España",
   github: "@JorgeGC03",
   email: process.env.NEXT_PUBLIC_EMAIL || "jorgegalacaballero@gmail.com",
-  phone: process.env.NEXT_PUBLIC_PHONE || "+34 699083888", 
+  phone: "",
   linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL || "https://www.linkedin.com/in/jorge-gala-caballero-381097214/",
   githubUrl: process.env.NEXT_PUBLIC_GITHUB_URL || "https://github.com/JorgeGC03",
   languages: ["ES", "EN", "VAL"]

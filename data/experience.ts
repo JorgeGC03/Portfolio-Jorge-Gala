@@ -2,9 +2,23 @@ import type { Experience } from "@/types/portfolio.types"
 
 export const experience: Experience[] = [
   {
+    title: "Backend Developer Java Spring Boot",
+    company: "Mercadona",
+    period: "Feb 2026 - Actualidad",
+    location: "Albalat dels Sorells, Comunidad Valenciana, España",
+    description: [
+      "Desarrollo de servicios backend con Java y Spring Boot",
+      "Diseño e implementación de APIs REST y microservicios",
+      "Integración con bases de datos relacionales (Oracle/PostgreSQL)",
+      "Colaboración en equipo multidisciplinar y participación en arquitectura de software",
+      "Pruebas unitarias e integración continua",
+    ],
+    tech: ["Java", "Spring Boot", "REST APIs", "Microservicios", "Oracle", "PostgreSQL", "Testing"],
+  },
+  {
     title: "Full Stack Web Developer",
     company: "Adding Technology S.A.",
-    period: "2024 - Actualidad",
+    period: "2024 - 2026",
     location: "Valencia, España",
     description: [
       "Full Stack Web Developer en un equipo de 4 personas",
